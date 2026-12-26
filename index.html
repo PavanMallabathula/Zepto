@@ -6,7 +6,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Zepto" />
-  <meta name="theme-color" content="#E6ECFF" id="theme-color-meta" />
+  <meta name="theme-color" content="#E2E9FF" id="theme-color-meta" />
+  <link rel="apple-touch-icon" id="apple-touch-icon-link" />
   <title>Zepto — 5 Minutes Delivery</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -99,7 +100,7 @@
       opacity: 1;
     }
 
-    /* Custom Home Background Gradient matching Screenshot 1 */
+    /* Custom Home Background Gradient matching Screenshot */
     .home-bg-gradient {
       background: linear-gradient(180deg, #E2E9FF 0%, #D9E4FF 38%, #CDD9FF 72%, #C6D4FF 100%);
     }
@@ -138,44 +139,12 @@
   <div id="app-shell">
 
     <!-- ========================================================= -->
-    <!-- VIEW 1: HOME PAGE (Matches Screenshot 1)                  -->
+    <!-- VIEW 1: HOME PAGE                                         -->
     <!-- ========================================================= -->
     <section id="view-home" class="view-screen view-active home-bg-gradient">
       
-      <!-- iOS Status Bar (Hidden automatically if launched as standalone PWA) -->
-      <div id="ios-statusbar-home" class="w-full flex items-center justify-between px-6 pt-3 pb-1.5 text-[15px] font-semibold text-black select-none shrink-0" style="padding-top: max(12px, var(--safe-top));">
-        <div class="flex items-center gap-1 tracking-tight">
-          <span>10:05</span>
-          <!-- Location Arrow Icon -->
-          <svg class="w-3.5 h-3.5 fill-black" viewBox="0 0 24 24">
-            <path d="M21 3L3 10.53v.98l6.84 2.65L12.48 21h.98L21 3z"/>
-          </svg>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <!-- Cellular Signal -->
-          <svg class="w-4 h-3.5 fill-black" viewBox="0 0 18 12">
-            <rect x="0" y="8" width="3" height="4" rx="1"/>
-            <rect x="4.5" y="6" width="3" height="6" rx="1"/>
-            <rect x="9" y="3.5" width="3" height="8.5" rx="1"/>
-            <rect x="13.5" y="0.5" width="3" height="11.5" rx="1"/>
-          </svg>
-          <!-- Wifi -->
-          <svg class="w-4 h-3.5 fill-black" viewBox="0 0 16 12">
-            <path d="M8 9.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm-3.6-2.2a5.2 5.2 0 0 1 7.2 0l1.1-1.2a6.8 6.8 0 0 0-9.4 0l1.1 1.2zm-2.8-2.9a9.2 9.2 0 0 1 12.8 0l1.1-1.2a10.8 10.8 0 0 0-15 0l1.1 1.2z"/>
-          </svg>
-          <!-- Battery 49 -->
-          <div class="flex items-center">
-            <div class="relative w-[25px] h-[13px] rounded-[4px] border border-black/40 p-[1px] flex items-center bg-black/15">
-              <div class="h-full w-[52%] bg-black rounded-[2px]"></div>
-              <span class="absolute inset-0 flex items-center justify-center text-[9px] font-bold text-white leading-none">49</span>
-            </div>
-            <div class="w-[1.5px] h-[4px] bg-black/40 rounded-r-sm ml-[1px]"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Top Delivery Header & Profile Icon -->
-      <header class="px-4 pt-1 pb-2.5 flex items-center justify-between shrink-0">
+      <!-- Top Delivery Header & Profile Icon (Sits cleanly under real iPhone status bar) -->
+      <header class="px-4 pb-2.5 flex items-center justify-between shrink-0" style="padding-top: max(14px, calc(var(--safe-top) + 6px));">
         <div class="min-w-0 flex-1 pr-2">
           <div class="flex items-center gap-1">
             <!-- Lightning Bolt -->
@@ -224,7 +193,6 @@
           </div>
           <!-- Right Pill: Winter Self Care Day -->
           <button onclick="showToast('Exploring Winter Self Care Day deals')" class="tap-scale flex items-center gap-1.5 bg-[#F2F6FF] border border-blue-100 rounded-xl px-2 py-1 shrink-0 ml-2">
-            <!-- Mini Lotion Bottle Image -->
             <div class="w-6 h-7 rounded bg-amber-100/60 flex items-center justify-center overflow-hidden">
               <img data-asset="vaseline" alt="Winter Self Care" class="w-full h-full object-contain" />
             </div>
@@ -280,44 +248,6 @@
             <!-- Right Red Carton of French Fries -->
             <div class="w-20 h-20 shrink-0 -mr-2">
               <img data-asset="fries_box" alt="French Fries" class="w-full h-full object-contain drop-shadow" />
-            </div>
-          </div>
-
-          <!-- WINTER STAYCATION Centerpiece with Chips Bowl (Left) & Fries (Right) -->
-          <div class="relative flex items-center justify-between -mt-2 pt-1">
-            <!-- Left Bowl of Potato Chips -->
-            <div class="w-20 h-16 shrink-0 -ml-2">
-              <svg viewBox="0 0 100 80" class="w-full h-full drop-shadow">
-                <!-- Golden Chips -->
-                <ellipse cx="35" cy="30" rx="14" ry="8" fill="#FACC15" transform="rotate(-18 35 30)"/>
-                <ellipse cx="52" cy="26" rx="15" ry="9" fill="#FDE047" transform="rotate(12 52 26)"/>
-                <ellipse cx="66" cy="31" rx="14" ry="8" fill="#EAB308" transform="rotate(24 66 31)"/>
-                <ellipse cx="44" cy="35" rx="16" ry="8" fill="#FEF08A"/>
-                <!-- Dark Bowl -->
-                <path d="M16 36 C16 64, 84 64, 84 36 Z" fill="#1F2937"/>
-                <ellipse cx="50" cy="36" rx="34" ry="5" fill="#374151"/>
-              </svg>
-            </div>
-
-            <!-- Center Title -->
-            <div class="text-center px-1 z-10">
-              <div class="winter-title text-[25px] font-black leading-[0.98] uppercase">
-                WINTER<br/>STAYCATION
-              </div>
-            </div>
-
-            <!-- Right Red Carton of French Fries -->
-            <div class="w-20 h-20 shrink-0 -mr-2">
-              <svg viewBox="0 0 90 95" class="w-full h-full drop-shadow">
-                <!-- Fries Sticks -->
-                <rect x="24" y="14" width="6" height="36" rx="2" fill="#FACC15" transform="rotate(-12 24 14)"/>
-                <rect x="33" y="10" width="6" height="38" rx="2" fill="#FDE047" transform="rotate(-5 33 10)"/>
-                <rect x="42" y="8" width="6" height="40" rx="2" fill="#EAB308"/>
-                <rect x="51" y="11" width="6" height="38" rx="2" fill="#FDE047" transform="rotate(7 51 11)"/>
-                <rect x="59" y="15" width="6" height="35" rx="2" fill="#FACC15" transform="rotate(14 59 15)"/>
-                <!-- Red Fry Box -->
-                <path d="M22 40 Q45 48 68 40 L62 84 Q45 88 28 84 Z" fill="#EF4444"/>
-              </svg>
             </div>
           </div>
 
@@ -459,7 +389,6 @@
         <!-- Floating Card 2: Shop for ₹199 -> Unlock free delivery -->
         <div class="bg-white rounded-2xl shadow-md border border-gray-100 px-3 py-2 flex items-center gap-2.5">
           <div class="w-8 h-8 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center shrink-0">
-            <!-- Scooter SVG -->
             <svg class="w-4 h-4 text-gray-800" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <circle cx="6" cy="17" r="2.5"/>
               <circle cx="18" cy="17" r="2.5"/>
@@ -480,7 +409,6 @@
 
         <!-- Bottom Navigation Pill + Select Finds Card -->
         <div class="flex items-center gap-2">
-          <!-- Main White Pill Nav -->
           <nav class="flex-1 bg-white rounded-full shadow-lg border border-gray-100 p-1 flex items-center justify-between">
             <!-- Home Active -->
             <button onclick="showToast('You are on Home')" class="flex flex-col items-center justify-center bg-[#FFEAF0] text-[#FF3269] rounded-full px-4 py-1.5">
@@ -532,41 +460,12 @@
 
 
     <!-- ========================================================= -->
-    <!-- VIEW 2: PROFILE PAGE (Matches Screenshot 2)               -->
+    <!-- VIEW 2: PROFILE PAGE                                      -->
     <!-- ========================================================= -->
     <section id="view-profile" class="view-screen view-hidden-right bg-[#F4F5FA]">
       
-      <!-- Top White Header Area with Status Bar -->
-      <div class="bg-white border-b border-gray-100 shrink-0">
-        <!-- iOS Status Bar -->
-        <div class="w-full flex items-center justify-between px-6 pt-3 pb-1.5 text-[15px] font-semibold text-black select-none" style="padding-top: max(12px, var(--safe-top));">
-          <div class="flex items-center gap-1 tracking-tight">
-            <span>10:05</span>
-            <svg class="w-3.5 h-3.5 fill-black" viewBox="0 0 24 24">
-              <path d="M21 3L3 10.53v.98l6.84 2.65L12.48 21h.98L21 3z"/>
-            </svg>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <svg class="w-4 h-3.5 fill-black" viewBox="0 0 18 12">
-              <rect x="0" y="8" width="3" height="4" rx="1"/>
-              <rect x="4.5" y="6" width="3" height="6" rx="1"/>
-              <rect x="9" y="3.5" width="3" height="8.5" rx="1"/>
-              <rect x="13.5" y="0.5" width="3" height="11.5" rx="1"/>
-            </svg>
-            <svg class="w-4 h-3.5 fill-black" viewBox="0 0 16 12">
-              <path d="M8 9.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm-3.6-2.2a5.2 5.2 0 0 1 7.2 0l1.1-1.2a6.8 6.8 0 0 0-9.4 0l1.1 1.2zm-2.8-2.9a9.2 9.2 0 0 1 12.8 0l1.1-1.2a10.8 10.8 0 0 0-15 0l1.1 1.2z"/>
-            </svg>
-            <div class="flex items-center">
-              <div class="relative w-[25px] h-[13px] rounded-[4px] border border-black/40 p-[1px] flex items-center bg-black/15">
-                <div class="h-full w-[52%] bg-black rounded-[2px]"></div>
-                <span class="absolute inset-0 flex items-center justify-center text-[9px] font-bold text-white leading-none">49</span>
-              </div>
-              <div class="w-[1.5px] h-[4px] bg-black/40 rounded-r-sm ml-[1px]"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Navigation Bar: Back Button + Profile -->
+      <!-- Top White Header Area (No fake status bar) -->
+      <div class="bg-white border-b border-gray-100 shrink-0" style="padding-top: max(10px, var(--safe-top));">
         <div class="px-4 py-2.5 flex items-center gap-3.5">
           <button onclick="navigateTo('home')" aria-label="Back to Home" class="tap-scale w-10 h-10 rounded-full border border-gray-200 bg-white flex items-center justify-center shadow-2xs">
             <svg class="w-5 h-5 text-gray-900" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -624,7 +523,6 @@
         <!-- INTRODUCING Rewards Card -->
         <div onclick="showToast('Explore Zepto Rewards')" class="tap-scale bg-white rounded-2xl overflow-hidden shadow-2xs border border-gray-100 mb-4">
           <div class="relative h-28 flex flex-col items-center justify-center overflow-hidden" style="background: radial-gradient(circle at 50% 50%, #F4EBFF 0%, #EDE2FF 60%, #F9F5FF 100%);">
-            <!-- Decorative Coins & Tickets -->
             <div class="absolute top-2 left-20 w-7 h-7 rounded-full bg-gradient-to-br from-yellow-300 to-amber-500 shadow-sm transform -rotate-12"></div>
             <div class="absolute top-3 right-24 w-5 h-5 rounded-full bg-gradient-to-br from-yellow-300 to-amber-500 shadow-sm transform rotate-12"></div>
             <div class="absolute bottom-2 right-5 w-7 h-7 rounded-full bg-gradient-to-br from-yellow-300 to-amber-500 shadow-sm"></div>
@@ -646,7 +544,6 @@
         <!-- Update Available Card -->
         <div onclick="showToast('App is up to date')" class="tap-scale bg-white rounded-2xl p-4 shadow-2xs border border-gray-100 flex items-center justify-between mb-6">
           <div class="flex items-center gap-3.5">
-            <!-- Gear Refresh Icon -->
             <div class="w-9 h-9 flex items-center justify-center text-gray-800 shrink-0">
               <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
@@ -669,7 +566,6 @@
         <!-- Money Center -->
         <h3 class="text-[16px] font-extrabold text-gray-950 mb-3 px-0.5">Money Center</h3>
         <div class="bg-white rounded-2xl shadow-2xs border border-gray-100 divide-y divide-dashed divide-gray-200 mb-6">
-          <!-- Row 1: Zepto Cash & Gift Card -->
           <div onclick="showToast('Zepto Cash Balance: ₹0')" class="tap-scale px-4 py-4 flex items-center justify-between">
             <div class="flex items-center gap-3.5">
               <svg class="w-5 h-5 text-gray-800" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -686,7 +582,6 @@
             </div>
           </div>
 
-          <!-- Row 2: Z-Coins -->
           <div onclick="showToast('Z-Coins Balance: 0')" class="tap-scale px-4 py-4 flex items-center justify-between">
             <div class="flex items-center gap-3.5">
               <div class="w-5 h-5 rounded-full border-2 border-gray-800 flex items-center justify-center text-[10px] font-black text-gray-900">Z</div>
@@ -720,41 +615,12 @@
 
 
     <!-- ========================================================= -->
-    <!-- VIEW 3: YOUR ORDERS PAGE (Matches Screenshot 3 + Red Bull)-->
+    <!-- VIEW 3: YOUR ORDERS PAGE                                  -->
     <!-- ========================================================= -->
     <section id="view-orders" class="view-screen view-hidden-right bg-[#F3F4F9]">
       
-      <!-- Top White Header -->
-      <div class="bg-white border-b border-gray-100 shrink-0">
-        <!-- iOS Status Bar -->
-        <div class="w-full flex items-center justify-between px-6 pt-3 pb-1.5 text-[15px] font-semibold text-black select-none" style="padding-top: max(12px, var(--safe-top));">
-          <div class="flex items-center gap-1 tracking-tight">
-            <span>10:06</span>
-            <svg class="w-3.5 h-3.5 fill-black" viewBox="0 0 24 24">
-              <path d="M21 3L3 10.53v.98l6.84 2.65L12.48 21h.98L21 3z"/>
-            </svg>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <svg class="w-4 h-3.5 fill-black" viewBox="0 0 18 12">
-              <rect x="0" y="8" width="3" height="4" rx="1"/>
-              <rect x="4.5" y="6" width="3" height="6" rx="1"/>
-              <rect x="9" y="3.5" width="3" height="8.5" rx="1"/>
-              <rect x="13.5" y="0.5" width="3" height="11.5" rx="1"/>
-            </svg>
-            <svg class="w-4 h-3.5 fill-black" viewBox="0 0 16 12">
-              <path d="M8 9.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm-3.6-2.2a5.2 5.2 0 0 1 7.2 0l1.1-1.2a6.8 6.8 0 0 0-9.4 0l1.1 1.2zm-2.8-2.9a9.2 9.2 0 0 1 12.8 0l1.1-1.2a10.8 10.8 0 0 0-15 0l1.1 1.2z"/>
-            </svg>
-            <div class="flex items-center">
-              <div class="relative w-[25px] h-[13px] rounded-[4px] border border-black/40 p-[1px] flex items-center bg-black/15">
-                <div class="h-full w-[52%] bg-black rounded-[2px]"></div>
-                <span class="absolute inset-0 flex items-center justify-center text-[9px] font-bold text-white leading-none">49</span>
-              </div>
-              <div class="w-[1.5px] h-[4px] bg-black/40 rounded-r-sm ml-[1px]"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Navigation Bar: Back Button + Your Orders -->
+      <!-- Top White Header (No fake status bar) -->
+      <div class="bg-white border-b border-gray-100 shrink-0" style="padding-top: max(10px, var(--safe-top));">
         <div class="px-4 py-2.5 flex items-center gap-3.5">
           <button onclick="navigateTo('profile')" aria-label="Back to Profile" class="tap-scale w-10 h-10 rounded-full border border-gray-200 bg-white flex items-center justify-center shadow-2xs">
             <svg class="w-5 h-5 text-gray-900" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -778,7 +644,6 @@
               <div>
                 <div class="flex items-center gap-1.5">
                   <span class="text-[15.5px] font-extrabold text-gray-950">Order delivered</span>
-                  <!-- Green Checkmark Circle -->
                   <span class="w-4 h-4 rounded-full bg-[#16A34A] text-white inline-flex items-center justify-center">
                     <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
@@ -801,7 +666,7 @@
               </div>
             </div>
 
-            <!-- Single Item Thumbnail: Red Bull Energy Drink Can (Matches attached Red Bull image) -->
+            <!-- Single Item Thumbnail: Red Bull Energy Drink Can (Matches uploaded Red Bull reference) -->
             <div class="mt-3.5 flex items-center gap-2.5">
               <div class="w-14 h-14 rounded-xl border border-gray-200 bg-white p-1 flex items-center justify-center shadow-2xs overflow-hidden">
                 <img data-asset="redbull" alt="Red Bull Energy Drink" class="w-full h-full object-contain" />
@@ -851,7 +716,7 @@
               </div>
             </div>
 
-            <!-- 4 Item Thumbnails matching Screenshot 3 -->
+            <!-- 4 Item Thumbnails matching your edited sample image -->
             <div class="mt-3.5 flex items-center gap-2.5 overflow-x-auto no-scrollbar">
               <!-- Item 1: Green Lay's Pack -->
               <div class="w-14 h-14 rounded-xl border border-gray-200 bg-white p-1 flex items-center justify-center shrink-0 overflow-hidden">
@@ -888,7 +753,7 @@
 
 
         <!-- ======================================================= -->
-        <!-- FEATURED FOR YOU CAROUSEL (Matches Screenshot 3)        -->
+        <!-- FEATURED FOR YOU CAROUSEL (Matches Sample Image)        -->
         <!-- ======================================================= -->
         <section class="bg-white rounded-2xl p-3.5 shadow-2xs border border-gray-100">
           <h2 class="text-[16px] font-extrabold text-gray-950 mb-3">Featured for you</h2>
@@ -898,25 +763,19 @@
             <!-- Product 1: CeraVe Moisturizing Lotion -->
             <div class="w-[152px] shrink-0 flex flex-col">
               <div class="relative h-36 rounded-2xl bg-[#DDF0FF] p-2 flex items-center justify-center overflow-hidden">
-                <!-- select > badge -->
                 <span class="absolute top-0 left-0 bg-[#6D3B19] text-white text-[10px] font-bold italic px-2 py-0.5 rounded-br-xl">
                   select ›
                 </span>
-                <!-- Wishlist Heart -->
                 <button onclick="showToast('Added CeraVe to wishlist')" class="absolute top-2 right-2 z-10 text-gray-400 hover:text-pink-500">
                   <svg class="w-4 h-4 fill-white stroke-gray-400" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
                 </button>
-                <!-- CeraVe Bottle Photorealistic Image -->
                 <img data-asset="cerave" alt="CeraVe Moisturising Lotion" class="w-24 h-32 object-contain mt-2" />
-                <!-- Ad Badge -->
                 <span class="absolute bottom-2 left-2 bg-white/90 text-gray-500 text-[9.5px] font-semibold px-1.5 py-0.5 rounded">Ad</span>
-                <!-- Add + Button -->
                 <button onclick="showToast('Added CeraVe Lotion (₹1199)')" class="tap-scale absolute bottom-2 right-2 w-9 h-9 rounded-xl bg-white border-2 border-[#FF3269] text-[#FF3269] flex items-center justify-center shadow-sm font-bold text-xl leading-none">
                   +
                 </button>
               </div>
 
-              <!-- Price Row -->
               <div class="flex items-center gap-1.5 mt-2">
                 <span class="bg-[#187A2F] text-white text-[12px] font-extrabold px-2 py-0.5 rounded-md">₹1199</span>
                 <span class="text-[11px] text-gray-400 line-through">₹1359</span>
@@ -940,17 +799,9 @@
                 <span class="absolute top-0 left-0 bg-[#6D3B19] text-white text-[10px] font-bold italic px-2 py-0.5 rounded-br-xl">
                   select ›
                 </span>
-                <button onclick="showToast('Added Bournville to wishlist')" class="absolute top-2 right-2 text-gray-400 hover:text-pink-500">
-                  <svg class="w-4 h-4 fill-white stroke-gray-400" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                </button>
-                <!-- Bournville Dark Bar SVG -->
-                <svg viewBox="0 0 80 110" class="w-20 h-28 mt-1">
-                  <rect x="22" y="10" width="38" height="90" rx="2" fill="#2A0F14"/>
-                  <polygon points="22,22 60,14 60,46 22,54" fill="#9D174D"/>
                 <button onclick="showToast('Added Bournville to wishlist')" class="absolute top-2 right-2 z-10 text-gray-400 hover:text-pink-500">
                   <svg class="w-4 h-4 fill-white stroke-gray-400" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
                 </button>
-                <!-- Bournville Dark Bar Photorealistic Image -->
                 <img data-asset="bournville" alt="Cadbury Bournville Cranberry" class="w-24 h-32 object-contain mt-1" />
                 <span class="absolute bottom-2 left-2 bg-white/90 text-gray-500 text-[9.5px] font-semibold px-1.5 py-0.5 rounded">Ad</span>
                 <button onclick="showToast('Added Bournville Cranberry (₹129)')" class="tap-scale absolute bottom-2 right-2 w-9 h-9 rounded-xl bg-white border-2 border-[#FF3269] text-[#FF3269] flex items-center justify-center shadow-sm font-bold text-xl leading-none">
@@ -974,7 +825,7 @@
               </div>
             </div>
 
-            <!-- Product 3: Milky Mist Yogurt (Partially visible on right like Screenshot 3) -->
+            <!-- Product 3: Milky Mist Yogurt -->
             <div class="w-[140px] shrink-0 flex flex-col">
               <div class="relative h-36 rounded-2xl bg-[#DDF0FF] p-2 flex items-center justify-center overflow-hidden">
                 <span class="absolute top-0 left-0 bg-[#6D3B19] text-white text-[10px] font-bold italic px-2 py-0.5 rounded-br-xl">
@@ -1081,7 +932,7 @@
 
 
     <!-- ========================================================= -->
-    <!-- ORDER SUMMARY BOTTOM SHEET MODAL (Interactive Detail View)-->
+    <!-- ORDER SUMMARY BOTTOM SHEET MODAL (With Photo Swapper)     -->
     <!-- ========================================================= -->
     <div id="order-modal" class="fixed inset-0 z-50 hidden items-end justify-center">
       <div onclick="closeOrderDetail()" class="modal-backdrop absolute inset-0 bg-black/45 backdrop-blur-[1px]"></div>
@@ -1101,6 +952,9 @@
         <div id="modal-order-items" class="py-3.5 space-y-3">
           <!-- Populated via JS -->
         </div>
+
+        <!-- Hidden file input allowing custom photo replacement from iPhone gallery -->
+        <input type="file" id="custom-photo-input" accept="image/*" class="hidden" onchange="handleCustomPhotoUpload(event)" />
 
         <div class="border-t border-dashed border-gray-200 pt-3 flex items-center justify-between">
           <span class="text-[14px] font-bold text-gray-700">Total Paid</span>
@@ -1123,17 +977,9 @@
   </div>
 
   <script>
-    // Track current active view ('home' | 'profile' | 'orders')
     let currentView = 'home';
-
-    // Hide simulated status bar if running as an added-to-homescreen standalone iOS PWA
-    if (window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches) {
-      document.querySelectorAll('[id^="ios-statusbar"], .select-none').forEach(el => {
-        if (el.textContent.includes('10:05') || el.textContent.includes('10:06')) {
-          el.style.display = 'none';
-        }
-      });
-    }
+    let activeAssetToReplace = null;
+    let activeOrderModalKey = null;
 
     /**
      * Smooth iOS-style screen navigation between Home, Profile, and Your Orders
@@ -1222,6 +1068,7 @@
     function openOrderDetail(key) {
       const data = orderData[key];
       if (!data) return;
+      activeOrderModalKey = key;
 
       document.getElementById('modal-order-title').textContent = data.id;
       document.getElementById('modal-order-time').textContent = data.time;
@@ -1231,9 +1078,9 @@
       listEl.innerHTML = data.items.map(item => `
         <div class="flex items-center justify-between text-[13.5px]">
           <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-xl border border-gray-200 bg-white p-1 flex items-center justify-center shrink-0">
+            <button onclick="triggerPhotoSwap('${item.asset}')" title="Tap to swap photo" class="relative w-12 h-12 rounded-xl border border-gray-200 bg-white p-1 flex items-center justify-center shrink-0 overflow-hidden group">
               <img src="${ASSET_CACHE[item.asset] || ''}" alt="${item.name}" class="w-full h-full object-contain" />
-            </div>
+            </button>
             <div>
               <div class="font-bold text-gray-900">${item.name}</div>
               <div class="text-[12px] text-gray-500">${item.qty}</div>
@@ -1248,15 +1095,33 @@
       modal.classList.add('flex');
     }
 
+    function triggerPhotoSwap(assetKey) {
+      activeAssetToReplace = assetKey;
+      document.getElementById('custom-photo-input').click();
+    }
+
+    function handleCustomPhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file || !activeAssetToReplace) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        ASSET_CACHE[activeAssetToReplace] = e.target.result;
+        document.querySelectorAll(`img[data-asset="${activeAssetToReplace}"]`).forEach(img => {
+          img.src = e.target.result;
+        });
+        if (activeOrderModalKey) openOrderDetail(activeOrderModalKey);
+        showToast('Updated item photo!');
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
     function closeOrderDetail() {
       const modal = document.getElementById('order-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
 
-    /**
-     * Toast Feedback Helper
-     */
     let toastTimer = null;
     function showToast(msg) {
       const pill = document.getElementById('toast-pill');
@@ -1271,16 +1136,13 @@
 
     /**
      * =========================================================================
-     * PHOTOREALISTIC HIGH-DPI CANVAS PRODUCT ASSET RENDERER
-     * Renders crisp, shaded, studio-lit PNG data-URIs for every single product
-     * matching the exact screenshots (Red Bull 250ml can, Lay's, Pringles,
-     * KitKat, CeraVe, Bournville, Milky Mist, Campa Cola, Staycation cards).
+     * PHOTOREALISTIC HIGH-DPI CANVAS PRODUCT ASSET RENDERER & HOME SCREEN ICON
      * =========================================================================
      */
     const ASSET_CACHE = {};
 
     function makeCanvas(w, h, drawFn) {
-      const dpr = 3; // Ultra-crisp Retina 3x rendering
+      const dpr = 3;
       const c = document.createElement('canvas');
       c.width = w * dpr;
       c.height = h * dpr;
@@ -1300,7 +1162,31 @@
       ctx.closePath();
     }
 
-    // 1. EXACT RED BULL 250ML SILVER & ROYAL BLUE ENERGY DRINK CAN
+    // Generate Purple Zepto Home Screen Icon (180x180)
+    function generateZeptoAppIcon() {
+      const iconDataUrl = makeCanvas(180, 180, (ctx, w, h) => {
+        const bg = ctx.createLinearGradient(0, 0, w, h);
+        bg.addColorStop(0, '#5B189A');
+        bg.addColorStop(1, '#2B044D');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'italic 900 44px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('zepto', w / 2, h / 2);
+
+        // Pink speed underline accent
+        ctx.fillStyle = '#FF3269';
+        rr(ctx, 42, 114, 96, 6, 3);
+        ctx.fill();
+      });
+      const link = document.getElementById('apple-touch-icon-link');
+      if (link) link.href = iconDataUrl;
+    }
+
+    // 1. EXACT RED BULL 250ML SILVER & ROYAL BLUE ENERGY DRINK CAN (Matches Reference Image 6)
     function drawRedBull(ctx, w, h) {
       const cx = w / 2;
       const canW = 46;
@@ -1308,7 +1194,6 @@
       const topY = 10;
       const bodyH = 128;
 
-      // Ground contact shadow
       const sh = ctx.createRadialGradient(cx, topY + bodyH + 5, 2, cx, topY + bodyH + 5, 26);
       sh.addColorStop(0, 'rgba(0,0,0,0.32)');
       sh.addColorStop(1, 'rgba(0,0,0,0)');
@@ -1345,12 +1230,10 @@
       ctx.closePath();
       ctx.fill();
 
-      // Clip main cylindrical body
       ctx.save();
       rr(ctx, canX, topY + 7, canW, bodyH - 11, 2);
       ctx.clip();
 
-      // Base metallic silver background
       const silGrad = ctx.createLinearGradient(canX, 0, canX + canW, 0);
       silGrad.addColorStop(0, '#CBD5E1');
       silGrad.addColorStop(0.28, '#FFFFFF');
@@ -1359,7 +1242,6 @@
       ctx.fillStyle = silGrad;
       ctx.fillRect(canX, topY + 7, canW, bodyH);
 
-      // Classic Diagonal Royal Blue Quadrants (Top-Left & Bottom-Right)
       const blueGrad = ctx.createLinearGradient(canX, 0, canX + canW, 0);
       blueGrad.addColorStop(0, '#172554');
       blueGrad.addColorStop(0.32, '#2447B2');
@@ -1370,7 +1252,7 @@
       // Top-left blue quadrant
       ctx.beginPath();
       ctx.moveTo(canX, topY + 7);
-      ctx.lineTo(canX + canW * 0.72, topY + 7);
+      ctx.lineTo(canX + canW * 0.74, topY + 7);
       ctx.lineTo(canX + canW * 0.54, topY + 72);
       ctx.lineTo(canX, topY + 72);
       ctx.closePath();
@@ -1423,7 +1305,6 @@
       ctx.arc(cx, topY + 69, 4.8, 0, Math.PI * 2);
       ctx.fill();
 
-      // Left Bull
       ctx.fillStyle = '#DC2626';
       ctx.beginPath();
       ctx.moveTo(cx - 12, topY + 71);
@@ -1433,7 +1314,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Right Bull
       ctx.beginPath();
       ctx.moveTo(cx + 12, topY + 71);
       ctx.quadraticCurveTo(cx + 6, topY + 65, cx + 1.5, topY + 69);
@@ -1447,7 +1327,6 @@
       ctx.font = '800 5.3px Inter, sans-serif';
       ctx.fillText('ENERGY DRINK', cx, topY + 81);
 
-      // Cylindrical Specular Highlight & Edge Shading for 3D realism
       const cylShade = ctx.createLinearGradient(canX, 0, canX + canW, 0);
       cylShade.addColorStop(0, 'rgba(0,0,0,0.22)');
       cylShade.addColorStop(0.18, 'rgba(255,255,255,0.28)');
@@ -1463,7 +1342,6 @@
     // 2. LAY'S AMERICAN STYLE CREAM & ONION (GREEN PACK)
     function drawLaysGreen(ctx, w, h) {
       const cx = w / 2;
-      // Pillow bag shape
       const g = ctx.createLinearGradient(16, 10, w - 16, h - 10);
       g.addColorStop(0, '#84CC16');
       g.addColorStop(0.5, '#65A30D');
@@ -1472,12 +1350,10 @@
       rr(ctx, 18, 10, w - 36, h - 20, 10);
       ctx.fill();
 
-      // Crimp top & bottom
       ctx.fillStyle = '#4D7C0F';
       ctx.fillRect(18, 10, w - 36, 7);
       ctx.fillRect(18, h - 17, w - 36, 7);
 
-      // NO Artificial Colours badge top right
       ctx.fillStyle = '#14532D';
       rr(ctx, w - 42, 18, 22, 16, 3);
       ctx.fill();
@@ -1488,7 +1364,6 @@
       ctx.font = '600 4px Inter, sans-serif';
       ctx.fillText('ARTIFICIAL', w - 31, 31);
 
-      // Yellow Sun & Red Ribbon Lay's Logo
       ctx.fillStyle = '#FACC15';
       ctx.beginPath();
       ctx.arc(cx, 44, 17, 0, Math.PI * 2);
@@ -1500,7 +1375,6 @@
       ctx.font = '900 12px Inter, sans-serif';
       ctx.fillText("Lay's", cx, 48);
 
-      // Golden ridged potato chips & green onion rings at bottom
       const chipPositions = [[36, 86, 14, 9, -0.3], [58, 82, 16, 10, 0.2], [44, 98, 17, 10, 0.1], [66, 96, 14, 9, -0.2]];
       chipPositions.forEach(([x, y, rx, ry, rot]) => {
         ctx.save();
@@ -1517,7 +1391,7 @@
       });
     }
 
-    // 3. WHITE / GREY BACK-OF-PACK SNACK POUCH (Exact 2nd item in 25th Dec order)
+    // 3. WHITE / GREY BACK-OF-PACK SNACK POUCH
     function drawWhitePouch(ctx, w, h) {
       const g = ctx.createLinearGradient(18, 10, w - 18, 10);
       g.addColorStop(0, '#E5E7EB');
@@ -1530,12 +1404,10 @@
       ctx.lineWidth = 1.2;
       ctx.stroke();
 
-      // Top red brand strip
       ctx.fillStyle = '#B91C1C';
       rr(ctx, 28, 22, w - 56, 12, 2);
       ctx.fill();
 
-      // Nutrition facts table & barcode block
       ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(28, 38, w - 56, 34);
       ctx.strokeStyle = '#9CA3AF';
@@ -1547,7 +1419,6 @@
         ctx.fillRect(31, 42 + i * 4.8, w - 62, 1.8);
       }
 
-      // Barcode bottom left
       ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(28, 77, 26, 18);
       ctx.fillStyle = '#111827';
@@ -1562,12 +1433,10 @@
       const canW = 36;
       const x = cx - canW / 2;
 
-      // Clear plastic lid
       ctx.fillStyle = 'rgba(226, 232, 240, 0.9)';
       rr(ctx, x - 1, 6, canW + 2, 7, 3);
       ctx.fill();
 
-      // Dark green BIG STACK header
       ctx.fillStyle = '#14532D';
       ctx.fillRect(x, 12, canW, 22);
       ctx.fillStyle = '#FFFFFF';
@@ -1576,7 +1445,6 @@
       ctx.fillText('BIG', cx, 21);
       ctx.fillText('STACK', cx, 29);
 
-      // Vibrant Pringles Green Body
       const g = ctx.createLinearGradient(x, 0, x + canW, 0);
       g.addColorStop(0, '#15803D');
       g.addColorStop(0.4, '#22C55E');
@@ -1584,18 +1452,15 @@
       ctx.fillStyle = g;
       ctx.fillRect(x, 34, canW, 76);
 
-      // Julius Pringles Mascot Head
       ctx.fillStyle = '#FFFFFF';
       ctx.beginPath();
       ctx.arc(cx, 54, 11, 0, Math.PI * 2);
       ctx.fill();
-      // Mustache
       ctx.fillStyle = '#1F2937';
       ctx.beginPath();
       ctx.ellipse(cx - 4, 58, 4.5, 2.2, -0.2, 0, Math.PI * 2);
       ctx.ellipse(cx + 4, 58, 4.5, 2.2, 0.2, 0, Math.PI * 2);
       ctx.fill();
-      // Red bowtie
       ctx.fillStyle = '#DC2626';
       ctx.beginPath();
       ctx.moveTo(cx - 5, 64);
@@ -1605,7 +1470,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // PRINGLES Text
       ctx.fillStyle = '#FFFFFF';
       ctx.font = '900 6.8px Inter, sans-serif';
       ctx.fillText('PRINGLES', cx, 76);
@@ -1614,7 +1478,6 @@
       ctx.fillText('SOUR CREAM', cx, 83);
       ctx.fillText('& ONION', cx, 88);
 
-      // Chips at bottom
       ctx.fillStyle = '#FDE047';
       ctx.beginPath();
       ctx.ellipse(cx, 100, 12, 6, 0.15, 0, Math.PI * 2);
@@ -1632,11 +1495,9 @@
       rr(ctx, 20, 10, w - 40, h - 20, 8);
       ctx.fill();
 
-      // Top seal strip
       ctx.fillStyle = '#B91C1C';
       ctx.fillRect(20, 10, w - 40, 8);
 
-      // Tilted White Oval KitKat Logo
       ctx.save();
       ctx.translate(cx, 44);
       ctx.rotate(-0.18);
@@ -1653,7 +1514,6 @@
       ctx.fillText('KitKat', 0, 4);
       ctx.restore();
 
-      // MINIS badge
       ctx.fillStyle = '#7F1D1D';
       rr(ctx, cx - 16, 62, 32, 10, 3);
       ctx.fill();
@@ -1662,7 +1522,6 @@
       ctx.textAlign = 'center';
       ctx.fillText('MINIS', cx, 69.5);
 
-      // Chocolate wafer bars graphic at bottom
       ctx.fillStyle = '#451A03';
       rr(ctx, 28, 78, 26, 16, 2);
       ctx.fill();
@@ -1673,7 +1532,6 @@
     // 6. CERAVE MOISTURIZING LOTION BOTTLE (236ml)
     function drawCeraVe(ctx, w, h) {
       const cx = w / 2;
-      // Pump nozzle
       ctx.fillStyle = '#1D4ED8';
       ctx.beginPath();
       ctx.moveTo(cx - 5, 12);
@@ -1682,14 +1540,12 @@
       ctx.lineTo(cx - 5, 17);
       ctx.closePath();
       ctx.fill();
-      // Pump neck
       ctx.fillStyle = '#E2E8F0';
       ctx.fillRect(cx - 4, 17, 8, 12);
       ctx.fillStyle = '#CBD5E1';
       rr(ctx, cx - 8, 26, 16, 7, 2);
       ctx.fill();
 
-      // White Bottle Body
       const bg = ctx.createLinearGradient(cx - 24, 0, cx + 24, 0);
       bg.addColorStop(0, '#E2E8F0');
       bg.addColorStop(0.3, '#FFFFFF');
@@ -1699,7 +1555,6 @@
       rr(ctx, cx - 24, 33, 48, 92, 10);
       ctx.fill();
 
-      // CeraVe Blue Top Band
       ctx.fillStyle = '#1E40AF';
       ctx.fillRect(cx - 24, 48, 48, 20);
       ctx.fillStyle = '#FFFFFF';
@@ -1707,17 +1562,14 @@
       ctx.textAlign = 'center';
       ctx.fillText('CeraVe', cx, 62);
 
-      // Moisturising Lotion Text
       ctx.fillStyle = '#1E3A8A';
       ctx.font = '700 6.5px Inter, sans-serif';
       ctx.fillText('Moisturising', cx, 78);
       ctx.fillText('Lotion', cx, 86);
 
-      // Bottom teal accent bar
       ctx.fillStyle = '#0284C7';
       ctx.fillRect(cx - 24, 114, 48, 6);
 
-      // Dermatologist Seal Badge (top right)
       ctx.fillStyle = '#FFFFFF';
       ctx.beginPath();
       ctx.arc(cx + 25, 42, 11, 0, Math.PI * 2);
@@ -1733,12 +1585,10 @@
     // 7. CADBURY BOURNVILLE CRANBERRY 50% DARK CHOCOLATE BAR
     function drawBournville(ctx, w, h) {
       const cx = w / 2;
-      // Dark chocolate wrapper box
       ctx.fillStyle = '#230C10';
       rr(ctx, cx - 24, 10, 48, 112, 3);
       ctx.fill();
 
-      // Burgundy/Magenta top banner
       ctx.fillStyle = '#9D174D';
       ctx.beginPath();
       ctx.moveTo(cx - 24, 24);
@@ -1748,7 +1598,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Gold Cadbury & Bournville Text
       ctx.fillStyle = '#FDE68A';
       ctx.font = 'italic 700 6.5px Inter, sans-serif';
       ctx.textAlign = 'center';
@@ -1759,14 +1608,12 @@
       ctx.font = '700 5px Inter, sans-serif';
       ctx.fillText('CRANBERRY', cx, 40);
 
-      // Large "50% DARK"
       ctx.fillStyle = '#FFFFFF';
       ctx.font = '900 14px Inter, sans-serif';
       ctx.fillText('50%', cx, 55);
       ctx.font = '800 6px Inter, sans-serif';
       ctx.fillText('DARK', cx, 62);
 
-      // Exposed dark chocolate squares + cranberries at bottom
       ctx.fillStyle = '#4A1D1F';
       rr(ctx, cx - 14, 74, 28, 38, 2);
       ctx.fill();
@@ -1775,11 +1622,9 @@
       ctx.strokeRect(cx - 11, 77, 10, 14);
       ctx.strokeRect(cx + 1, 77, 10, 14);
 
-      // Foreground chocolate piece
       ctx.fillStyle = '#5C2427';
       rr(ctx, cx - 28, 96, 22, 24, 2);
       ctx.fill();
-      // Cranberries
       ctx.fillStyle = '#BE123C';
       ctx.beginPath();
       ctx.arc(cx + 12, 112, 5, 0, Math.PI * 2);
@@ -1790,7 +1635,6 @@
     // 8. MILKY MIST GREEK YOGURT CUP
     function drawYogurt(ctx, w, h) {
       const cx = w / 2;
-      // Cup body
       ctx.fillStyle = '#FFFFFF';
       ctx.beginPath();
       ctx.moveTo(cx - 22, 28);
@@ -1803,12 +1647,10 @@
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      // Blue Foil Lid
       ctx.fillStyle = '#1D4ED8';
       rr(ctx, cx - 25, 22, 50, 7, 3);
       ctx.fill();
 
-      // Blue label band
       ctx.fillStyle = '#2563EB';
       ctx.fillRect(cx - 20, 44, 40, 26);
       ctx.fillStyle = '#FFFFFF';
@@ -1835,7 +1677,6 @@
       rr(ctx, x, 10, canW, 104, 7);
       ctx.fill();
 
-      // Top & bottom rims
       ctx.fillStyle = '#94A3B8';
       ctx.beginPath();
       ctx.ellipse(cx, 11, canW / 2 - 2, 3.5, 0, 0, Math.PI * 2);
@@ -1849,7 +1690,6 @@
       ctx.font = '900 5.5px Inter, sans-serif';
       ctx.fillText('50+ YEARS', cx, 30);
 
-      // Diagonal Crimson CAMPA Sash
       ctx.save();
       ctx.translate(cx, 62);
       ctx.rotate(-0.48);
@@ -1915,7 +1755,7 @@
       ctx.fill();
     }
 
-    // 12. GOLDEN CHIPS IN DARK BOWL (Winter Staycation Left)
+    // 12. GOLDEN CHIPS IN DARK BOWL
     function drawChipsBowl(ctx, w, h) {
       const cx = w / 2;
       const chips = [[cx - 18, 26, 15, 8, -0.3], [cx, 22, 16, 9, 0.15], [cx + 18, 27, 15, 8, 0.35], [cx - 8, 32, 17, 9, 0.05], [cx + 10, 33, 16, 8, -0.2]];
@@ -1933,7 +1773,6 @@
         ctx.restore();
       });
 
-      // Dark ceramic bowl
       ctx.fillStyle = '#1F2937';
       ctx.beginPath();
       ctx.moveTo(12, 34);
@@ -1946,7 +1785,7 @@
       ctx.fill();
     }
 
-    // 13. RED CARTON OF FRENCH FRIES (Winter Staycation Right)
+    // 13. RED CARTON OF FRENCH FRIES
     function drawFriesBox(ctx, w, h) {
       const cx = w / 2;
       const sticks = [[-16, -0.22], [-8, -0.1], [0, 0], [8, 0.12], [16, 0.24]];
@@ -1959,7 +1798,6 @@
         ctx.fill();
         ctx.restore();
       });
-      // Red fry carton
       ctx.fillStyle = '#EF4444';
       ctx.beginPath();
       ctx.moveTo(20, 38);
@@ -1970,9 +1808,8 @@
       ctx.fill();
     }
 
-    // 14. CATEGORY CARDS (Tea Time, Binge & Chill, Cook Together, Boredom Busters, Relax & Recharge, Cozy Living)
+    // 14. CATEGORY CARDS
     function drawCatTea(ctx, w, h) {
-      // Red Label Box
       ctx.fillStyle = '#DC2626';
       rr(ctx, 14, 10, 42, 64, 3);
       ctx.fill();
@@ -1987,7 +1824,6 @@
       ctx.font = '700 5px Inter, sans-serif';
       ctx.fillText('MASALA CHAI', 35, 42);
 
-      // Parle Rusk Pack
       ctx.fillStyle = '#991B1B';
       rr(ctx, 50, 24, 52, 50, 3);
       ctx.fill();
@@ -2003,7 +1839,6 @@
     }
 
     function drawCatBinge(ctx, w, h) {
-      // Blue Lay's
       ctx.fillStyle = '#1D4ED8';
       rr(ctx, 16, 10, 46, 64, 5);
       ctx.fill();
@@ -2019,7 +1854,6 @@
       ctx.textAlign = 'center';
       ctx.fillText("Lay's", 39, 33);
 
-      // Campa Can
       ctx.fillStyle = '#E2E8F0';
       rr(ctx, 64, 16, 30, 58, 4);
       ctx.fill();
@@ -2031,7 +1865,6 @@
     }
 
     function drawCatCook(ctx, w, h) {
-      // Air Fryer
       ctx.fillStyle = '#1F2937';
       rr(ctx, 14, 12, 38, 56, 8);
       ctx.fill();
@@ -2043,7 +1876,6 @@
       ctx.textAlign = 'center';
       ctx.fillText('No.1', 33, 43);
 
-      // Non-stick Pan
       ctx.fillStyle = '#CBD5E1';
       ctx.beginPath();
       ctx.arc(78, 34, 19, 0, Math.PI * 2);
@@ -2055,7 +1887,6 @@
       ctx.fillStyle = '#92400E';
       ctx.fillRect(76, 8, 4, 10);
 
-      // Steel Pot
       ctx.fillStyle = '#E2E8F0';
       ctx.beginPath();
       ctx.ellipse(56, 66, 24, 8, 0, 0, Math.PI * 2);
@@ -2063,7 +1894,6 @@
     }
 
     function drawCatBoredom(ctx, w, h) {
-      // Ludo Box
       ctx.fillStyle = '#3B82F6';
       rr(ctx, 10, 14, 56, 46, 3);
       ctx.fill();
@@ -2075,7 +1905,6 @@
       ctx.textAlign = 'center';
       ctx.fillText('Ludo', 33, 31);
 
-      // Poker Set
       ctx.fillStyle = '#1F2937';
       rr(ctx, 46, 42, 56, 30, 3);
       ctx.fill();
@@ -2088,7 +1917,6 @@
     }
 
     function drawCatRelax(ctx, w, h) {
-      // Amish Book
       ctx.fillStyle = '#7C2D12';
       rr(ctx, 48, 10, 46, 62, 2);
       ctx.fill();
@@ -2099,7 +1927,6 @@
       ctx.textAlign = 'center';
       ctx.fillText('AMISH', 71, 66);
 
-      // O3+ Cream Jar
       ctx.fillStyle = '#F8FAFC';
       rr(ctx, 16, 34, 40, 38, 4);
       ctx.fill();
@@ -2115,17 +1942,14 @@
     }
 
     function drawCatCozy(ctx, w, h) {
-      // Wooden Bed Headboard
       ctx.fillStyle = '#B45309';
       rr(ctx, 20, 14, 72, 26, 4);
       ctx.fill();
-      // White Pillows
       ctx.fillStyle = '#F3F4F6';
       rr(ctx, 26, 24, 27, 14, 4);
       ctx.fill();
       rr(ctx, 59, 24, 27, 14, 4);
       ctx.fill();
-      // Checkered Blanket
       ctx.fillStyle = '#475569';
       rr(ctx, 14, 36, 84, 36, 5);
       ctx.fill();
@@ -2135,7 +1959,6 @@
       [35, 62].forEach(x => ctx.fillRect(x, 55, 14, 12));
     }
 
-    // Build all photorealistic product PNGs and inject into DOM <img> elements
     function hydrateProductImages() {
       ASSET_CACHE.redbull = makeCanvas(90, 150, drawRedBull);
       ASSET_CACHE.lays_green = makeCanvas(100, 120, drawLaysGreen);
@@ -2165,6 +1988,7 @@
       });
     }
 
+    generateZeptoAppIcon();
     hydrateProductImages();
   </script>
 </body>

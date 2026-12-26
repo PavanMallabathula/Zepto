@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Zepto" />
+  <meta name="theme-color" content="#E6ECFF" id="theme-color-meta" />
+  <title>Zepto — 5 Minutes Delivery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --zepto-pink: #FF3269;
+      --zepto-purple: #3C006B;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #111827;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Mobile Viewport Container (Fits full-bleed on iPhone, framed on Desktop) */
+    #app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      max-height: 932px;
+      background: #F4F5FA;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.55);
+    }
+
+    @media (min-width: 460px) {
+      #app-shell {
+        height: 94dvh;
+        border-radius: 44px;
+        border: 8px solid #1f2937;
+      }
+    }
+
+    /* Hide scrollbars cleanly */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* View Transitions */
+    .view-screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      will-change: transform, opacity;
+      overflow: hidden;
+    }
+
+    .view-hidden-right {
+      transform: translateX(100%);
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .view-hidden-left {
+      transform: translateX(-28%);
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    .view-active {
+      transform: translateX(0);
+      pointer-events: auto;
+      opacity: 1;
+    }
+
+    /* Custom Home Background Gradient matching Screenshot 1 */
+    .home-bg-gradient {
+      background: linear-gradient(180deg, #E2E9FF 0%, #D9E4FF 38%, #CDD9FF 72%, #C6D4FF 100%);
+    }
+
+    /* Winter Staycation Banner Text Stroke Effect */
+    .winter-title {
+      color: #3659B8;
+      text-shadow:
+        -2px -2px 0 #FFFFFF,
+         2px -2px 0 #FFFFFF,
+        -2px  2px 0 #FFFFFF,
+         2px  2px 0 #FFFFFF,
+         0px  3px 8px rgba(54, 89, 184, 0.25);
+      letter-spacing: -0.03em;
+    }
+
+    /* Tactile button press */
+    .tap-scale {
+      transition: transform 0.12s ease;
+    }
+    .tap-scale:active {
+      transform: scale(0.96);
+    }
+
+    /* Bottom Sheet Modal Animation */
+    .modal-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .modal-sheet {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app-shell">
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: HOME PAGE (Matches Screenshot 1)                  -->
+    <!-- ========================================================= -->
+    <section id="view-home" class="view-screen view-active home-bg-gradient">
+      
+      <!-- iOS Status Bar (Hidden automatically if launched as standalone PWA) -->
+      <div id="ios-statusbar-home" class="w-full flex items-center justify-between px-6 pt-3 pb-1.5 text-[15px] font-semibold text-black select-none shrink-0" style="padding-top: max(12px, var(--safe-top));">
+        <div class="flex items-center gap-1 tracking-tight">
+          <span>10:05</span>
+          <!-- Location Arrow Icon -->
+          <svg class="w-3.5 h-3.5 fill-black" viewBox="0 0 24 24">
+            <path d="M21 3L3 10.53v.98l6.84 2.65L12.48 21h.98L21 3z"/>
+          </svg>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <!-- Cellular Signal -->
+          <svg class="w-4 h-3.5 fill-black" viewBox="0 0 18 12">
+            <rect x="0" y="8" width="3" height="4" rx="1"/>
+            <rect x="4.5" y="6" width="3" height="6" rx="1"/>
+            <rect x="9" y="3.5" width="3" height="8.5" rx="1"/>
+            <rect x="13.5" y="0.5" width="3" height="11.5" rx="1"/>
+          </svg>
+          <!-- Wifi -->
+          <svg class="w-4 h-3.5 fill-black" viewBox="0 0 16 12">
+            <path d="M8 9.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm-3.6-2.2a5.2 5.2 0 0 1 7.2 0l1.1-1.2a6.8 6.8 0 0 0-9.4 0l1.1 1.2zm-2.8-2.9a9.2 9.2 0 0 1 12.8 0l1.1-1.2a10.8 10.8 0 0 0-15 0l1.1 1.2z"/>
+          </svg>
+          <!-- Battery 49 -->
+          <div class="flex items-center">
+            <div class="relative w-[25px] h-[13px] rounded-[4px] border border-black/40 p-[1px] flex items-center bg-black/15">
+              <div class="h-full w-[52%] bg-black rounded-[2px]"></div>
+              <span class="absolute inset-0 flex items-center justify-center text-[9px] font-bold text-white leading-none">49</span>
+            </div>
+            <div class="w-[1.5px] h-[4px] bg-black/40 rounded-r-sm ml-[1px]"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Delivery Header & Profile Icon -->
+      <header class="px-4 pt-1 pb-2.5 flex items-center justify-between shrink-0">
+        <div class="min-w-0 flex-1 pr-2">
+          <div class="flex items-center gap-1">
+            <!-- Lightning Bolt -->
+            <svg class="w-4 h-4 fill-black shrink-0" viewBox="0 0 24 24">
+              <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+            </svg>
+            <h1 class="text-[20px] font-extrabold text-gray-950 tracking-tight leading-tight">5 minutes</h1>
+          </div>
+          <button onclick="showToast('Delivery location: Home - a block room no 305, Beams...')" class="flex items-center gap-1 text-[13px] font-medium text-gray-800 truncate max-w-full mt-0.5 text-left">
+            <span class="font-bold text-gray-900">Home</span>
+            <span class="truncate text-gray-700">- a block room no 305, Beams...</span>
+            <svg class="w-3.5 h-3.5 text-gray-800 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Right Controls: Z-Coin Pill + Profile Icon -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <!-- Z-Coin Pill -->
+          <button onclick="navigateTo('profile')" class="tap-scale flex items-center gap-2 px-3 py-1.5 rounded-full shadow-md border border-purple-400/30" style="background: linear-gradient(135deg, #4B2378 0%, #270E47 100%);">
+            <div class="w-6 h-6 rounded-full flex items-center justify-center shadow-inner" style="background: radial-gradient(circle at 30% 30%, #FFE27A, #C98A1E);">
+              <span class="text-[12px] font-black text-amber-950">Z</span>
+            </div>
+            <span class="text-white font-bold text-[14px] pr-0.5">0</span>
+          </button>
+
+          <!-- CLICKABLE PROFILE ICON -->
+          <button id="btn-open-profile" onclick="navigateTo('profile')" aria-label="Open Profile" class="tap-scale w-9 h-9 rounded-full border-2 border-gray-900 bg-white/70 flex items-center justify-center shadow-sm hover:bg-white transition">
+            <svg class="w-6 h-6 text-gray-950" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 12c2.48 0 4.5-2.02 4.5-4.5S14.48 3 12 3 7.5 5.02 7.5 7.5 9.52 12 12 12zm0 2.25c-3 0-9 1.51-9 4.5V21h18v-2.25c0-2.99-6-4.5-9-4.5z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Search Bar + Winter Self Care Day Pill -->
+      <div class="px-3.5 pb-2.5 shrink-0">
+        <div class="w-full bg-white rounded-2xl shadow-sm border border-white/80 flex items-center justify-between pl-3.5 pr-1.5 py-1.5">
+          <div class="flex items-center gap-2.5 flex-1 min-w-0">
+            <svg class="w-4 h-4 text-gray-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7"/>
+              <path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
+            </svg>
+            <input type="text" placeholder='Search “Plum Cake”' class="w-full text-[14px] text-gray-700 placeholder-gray-500 bg-transparent outline-none font-normal" />
+          </div>
+          <!-- Right Pill: Winter Self Care Day -->
+          <button onclick="showToast('Exploring Winter Self Care Day deals')" class="tap-scale flex items-center gap-1.5 bg-[#F2F6FF] border border-blue-100 rounded-xl px-2 py-1 shrink-0 ml-2">
+            <!-- Mini Lotion Bottle Image -->
+            <div class="w-6 h-7 rounded bg-amber-100/60 flex items-center justify-center overflow-hidden">
+              <img data-asset="vaseline" alt="Winter Self Care" class="w-full h-full object-contain" />
+            </div>
+            <div class="text-left leading-[1.1]">
+              <div class="text-[10px] font-bold text-[#1D4ED8]">Winter Self</div>
+              <div class="text-[10px] font-bold text-[#1D4ED8]">Care Day</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Main Home Content -->
+      <div class="flex-1 overflow-y-auto no-scrollbar pb-44">
+        
+        <!-- Hero Promotional Banner: CAMPA ZERO SUGAR + WINTER STAYCATION -->
+        <div class="px-4 pt-1 pb-2 relative">
+          <div class="flex items-start justify-between">
+            <!-- Left Copy -->
+            <div class="pt-1 z-10 max-w-[65%]">
+              <!-- CAMPA Tilted Red Brush Logo -->
+              <div class="inline-block bg-[#D91A2A] text-white font-black italic text-[15px] px-2.5 py-0.5 rounded-md transform -rotate-3 shadow-sm tracking-tight mb-2">
+                CAMPA<sup class="text-[8px] not-italic ml-0.5">TM</sup>
+              </div>
+              <h2 class="text-[24px] font-black text-[#7E0C6E] leading-[1.08] tracking-tight">
+                ZERO SUGAR.<br/>
+                <span class="inline-flex items-center gap-1.5">
+                  FULL FIZZ.
+                  <span class="w-5 h-5 rounded-full bg-[#7E0C6E] text-white inline-flex items-center justify-center text-[12px] font-bold">›</span>
+                </span>
+              </h2>
+            </div>
+
+            <!-- Right Can Illustration (Silver/Red Campa Cola Zero) -->
+            <div class="relative w-24 h-28 flex items-center justify-center shrink-0">
+              <img data-asset="campa_can" alt="Campa Cola Zero" class="w-full h-full object-contain drop-shadow-md" />
+            </div>
+          </div>
+
+          <!-- WINTER STAYCATION Centerpiece with Chips Bowl (Left) & Fries (Right) -->
+          <div class="relative flex items-center justify-between -mt-2 pt-1">
+            <!-- Left Bowl of Potato Chips -->
+            <div class="w-20 h-16 shrink-0 -ml-2">
+              <img data-asset="chips_bowl" alt="Chips Bowl" class="w-full h-full object-contain drop-shadow" />
+            </div>
+
+            <!-- Center Title -->
+            <div class="text-center px-1 z-10">
+              <div class="winter-title text-[25px] font-black leading-[0.98] uppercase">
+                WINTER<br/>STAYCATION
+              </div>
+            </div>
+
+            <!-- Right Red Carton of French Fries -->
+            <div class="w-20 h-20 shrink-0 -mr-2">
+              <img data-asset="fries_box" alt="French Fries" class="w-full h-full object-contain drop-shadow" />
+            </div>
+          </div>
+
+          <!-- WINTER STAYCATION Centerpiece with Chips Bowl (Left) & Fries (Right) -->
+          <div class="relative flex items-center justify-between -mt-2 pt-1">
+            <!-- Left Bowl of Potato Chips -->
+            <div class="w-20 h-16 shrink-0 -ml-2">
+              <svg viewBox="0 0 100 80" class="w-full h-full drop-shadow">
+                <!-- Golden Chips -->
+                <ellipse cx="35" cy="30" rx="14" ry="8" fill="#FACC15" transform="rotate(-18 35 30)"/>
+                <ellipse cx="52" cy="26" rx="15" ry="9" fill="#FDE047" transform="rotate(12 52 26)"/>
+                <ellipse cx="66" cy="31" rx="14" ry="8" fill="#EAB308" transform="rotate(24 66 31)"/>
+                <ellipse cx="44" cy="35" rx="16" ry="8" fill="#FEF08A"/>
+                <!-- Dark Bowl -->
+                <path d="M16 36 C16 64, 84 64, 84 36 Z" fill="#1F2937"/>
+                <ellipse cx="50" cy="36" rx="34" ry="5" fill="#374151"/>
+              </svg>
+            </div>
+
+            <!-- Center Title -->
+            <div class="text-center px-1 z-10">
+              <div class="winter-title text-[25px] font-black leading-[0.98] uppercase">
+                WINTER<br/>STAYCATION
+              </div>
+            </div>
+
+            <!-- Right Red Carton of French Fries -->
+            <div class="w-20 h-20 shrink-0 -mr-2">
+              <svg viewBox="0 0 90 95" class="w-full h-full drop-shadow">
+                <!-- Fries Sticks -->
+                <rect x="24" y="14" width="6" height="36" rx="2" fill="#FACC15" transform="rotate(-12 24 14)"/>
+                <rect x="33" y="10" width="6" height="38" rx="2" fill="#FDE047" transform="rotate(-5 33 10)"/>
+                <rect x="42" y="8" width="6" height="40" rx="2" fill="#EAB308"/>
+                <rect x="51" y="11" width="6" height="38" rx="2" fill="#FDE047" transform="rotate(7 51 11)"/>
+                <rect x="59" y="15" width="6" height="35" rx="2" fill="#FACC15" transform="rotate(14 59 15)"/>
+                <!-- Red Fry Box -->
+                <path d="M22 40 Q45 48 68 40 L62 84 Q45 88 28 84 Z" fill="#EF4444"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Powered By CAMPA | Co-Powered By PEPSI -->
+          <div class="flex items-center justify-center gap-2 mt-1 mb-2 text-[11px] font-semibold text-[#1E3A8A]">
+            <span>Powered By</span>
+            <span class="bg-white px-2 py-0.5 rounded shadow-xs inline-flex items-center">
+              <span class="bg-[#D91A2A] text-white font-black italic text-[9px] px-1.5 rounded-xs transform -rotate-3">CAMPA</span>
+            </span>
+            <span>Co - Powered By</span>
+            <span class="bg-white px-2 py-0.5 rounded shadow-xs inline-flex items-center">
+              <span class="w-4 h-4 rounded-full bg-gradient-to-b from-red-600 via-white to-blue-800 inline-flex items-center justify-center text-[5px] font-black text-blue-950 border border-gray-200">PEPSI</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- 2x3 Category Cards Grid -->
+        <div class="px-3.5 grid grid-cols-3 gap-2.5">
+          
+          <!-- Card 1: Tea Time Tales -->
+          <div onclick="showToast('Opening Tea Time Tales')" class="tap-scale bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between border border-white">
+            <div class="pt-2 px-1.5 text-center">
+              <div class="text-[11.5px] font-bold text-[#2554B0] leading-tight">Tea Time Tales</div>
+            </div>
+            <div class="h-20 flex items-end justify-center px-1.5 pt-1">
+              <img data-asset="cat_tea" alt="Tea Time Tales" class="w-full h-full object-contain" />
+            </div>
+            <div class="bg-[#466EC9] text-white text-center text-[10.5px] font-bold py-1">
+              Up to 55% off
+            </div>
+          </div>
+
+          <!-- Card 2: Binge & Chill -->
+          <div onclick="showToast('Opening Binge & Chill')" class="tap-scale bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between border border-white">
+            <div class="pt-2 px-1.5 text-center">
+              <div class="text-[11.5px] font-bold text-[#2554B0] leading-tight">Binge &amp; Chill</div>
+            </div>
+            <div class="h-20 flex items-end justify-center px-1.5 pt-1">
+              <img data-asset="cat_binge" alt="Binge & Chill" class="w-full h-full object-contain" />
+            </div>
+            <div class="bg-[#466EC9] text-white text-center text-[10.5px] font-bold py-1">
+              Starting at ₹15
+            </div>
+          </div>
+
+          <!-- Card 3: Cook Together -->
+          <div onclick="showToast('Opening Cook Together')" class="tap-scale bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between border border-white">
+            <div class="pt-2 px-1.5 text-center">
+              <div class="text-[11.5px] font-bold text-[#2554B0] leading-tight">Cook Together</div>
+            </div>
+            <div class="h-20 flex items-end justify-center px-1.5 pt-1">
+              <img data-asset="cat_cook" alt="Cook Together" class="w-full h-full object-contain" />
+            </div>
+            <div class="bg-[#466EC9] text-white text-center text-[10.5px] font-bold py-1">
+              Up to 60% off
+            </div>
+          </div>
+
+          <!-- Card 4: Boredom Busters -->
+          <div onclick="showToast('Opening Boredom Busters')" class="tap-scale bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between border border-white">
+            <div class="pt-2 px-1.5 text-center">
+              <div class="text-[11.5px] font-bold text-[#2554B0] leading-tight">Boredom Busters</div>
+            </div>
+            <div class="h-20 flex items-end justify-center px-1.5 pt-1">
+              <img data-asset="cat_boredom" alt="Boredom Busters" class="w-full h-full object-contain" />
+            </div>
+            <div class="bg-[#466EC9] text-white text-center text-[10.5px] font-bold py-1">
+              Up to 75% off
+            </div>
+          </div>
+
+          <!-- Card 5: Relax & Recharge -->
+          <div onclick="showToast('Opening Relax & Recharge')" class="tap-scale bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between border border-white">
+            <div class="pt-2 px-1.5 text-center">
+              <div class="text-[11.5px] font-bold text-[#2554B0] leading-tight">Relax &amp; Recharge</div>
+            </div>
+            <div class="h-20 flex items-end justify-center px-1.5 pt-1">
+              <img data-asset="cat_relax" alt="Relax & Recharge" class="w-full h-full object-contain" />
+            </div>
+            <div class="bg-[#466EC9] text-white text-center text-[10.5px] font-bold py-1">
+              Up to 60% off
+            </div>
+          </div>
+
+          <!-- Card 6: Cozy Living -->
+          <div onclick="showToast('Opening Cozy Living')" class="tap-scale bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between border border-white">
+            <div class="pt-2 px-1.5 text-center">
+              <div class="text-[11.5px] font-bold text-[#2554B0] leading-tight">Cozy Living</div>
+            </div>
+            <div class="h-20 flex items-end justify-center px-1.5 pt-1">
+              <img data-asset="cat_cozy" alt="Cozy Living" class="w-full h-full object-contain" />
+            </div>
+            <div class="bg-[#466EC9] text-white text-center text-[10.5px] font-bold py-1">
+              Up to 70% off
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Floating Bottom Stacks (Rate Your Order + Free Delivery Bar + Nav Bar) -->
+      <div class="absolute bottom-0 inset-x-0 z-20 flex flex-col gap-2 px-2.5 pt-2 bg-gradient-to-t from-white/95 via-white/85 to-transparent" style="padding-bottom: max(10px, var(--safe-bottom));">
+        
+        <!-- Floating Card 1: Rate your order -->
+        <div id="rate-order-banner" class="bg-white rounded-2xl shadow-lg border border-gray-100 flex items-center justify-between pl-3 pr-2 py-2.5">
+          <div class="flex items-center gap-2.5">
+            <!-- Mini Red Bull Thumbnail -->
+            <div class="w-9 h-9 rounded-full bg-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0 p-1 overflow-hidden">
+              <img data-asset="redbull" alt="Red Bull" class="w-full h-full object-contain" />
+            </div>
+            <span class="text-[14px] font-bold text-gray-900">Rate your order</span>
+          </div>
+
+          <div class="flex items-center gap-1">
+            <!-- Interactive 5 Stars -->
+            <div id="home-rating-stars" class="flex items-center gap-1 pr-2 border-r border-gray-200">
+              <button onclick="rateHomeOrder(1)" class="star-btn text-gray-300 hover:text-amber-400 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </button>
+              <button onclick="rateHomeOrder(2)" class="star-btn text-gray-300 hover:text-amber-400 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </button>
+              <button onclick="rateHomeOrder(3)" class="star-btn text-gray-300 hover:text-amber-400 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </button>
+              <button onclick="rateHomeOrder(4)" class="star-btn text-gray-300 hover:text-amber-400 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </button>
+              <button onclick="rateHomeOrder(5)" class="star-btn text-gray-300 hover:text-amber-400 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </button>
+            </div>
+            <button onclick="document.getElementById('rate-order-banner').style.display='none'" class="p-1.5 text-gray-500 hover:text-gray-800">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Floating Card 2: Shop for ₹199 -> Unlock free delivery -->
+        <div class="bg-white rounded-2xl shadow-md border border-gray-100 px-3 py-2 flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center shrink-0">
+            <!-- Scooter SVG -->
+            <svg class="w-4 h-4 text-gray-800" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <circle cx="6" cy="17" r="2.5"/>
+              <circle cx="18" cy="17" r="2.5"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 17h7M14 7h3l2 7M9 17V11h4l2 6"/>
+            </svg>
+          </div>
+          <div class="flex-1">
+            <div class="text-[12.5px] font-bold text-gray-900 flex items-center gap-1">
+              <span>Shop for ₹199</span>
+              <span>→</span>
+              <span>Unlock free delivery</span>
+            </div>
+            <div class="w-full h-1.5 bg-gray-200 rounded-full mt-1.5 overflow-hidden">
+              <div class="w-[3%] h-full bg-gray-900 rounded-full"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Navigation Pill + Select Finds Card -->
+        <div class="flex items-center gap-2">
+          <!-- Main White Pill Nav -->
+          <nav class="flex-1 bg-white rounded-full shadow-lg border border-gray-100 p-1 flex items-center justify-between">
+            <!-- Home Active -->
+            <button onclick="showToast('You are on Home')" class="flex flex-col items-center justify-center bg-[#FFEAF0] text-[#FF3269] rounded-full px-4 py-1.5">
+              <svg class="w-5 h-5 fill-[#FF3269]" viewBox="0 0 24 24">
+                <path d="M12 3L4 9v12h5v-7h6v7h5V9l-8-6z"/>
+              </svg>
+              <span class="text-[10px] font-bold mt-0.5">Home</span>
+            </button>
+
+            <!-- Categories -->
+            <button onclick="showToast('Categories')" class="flex flex-col items-center justify-center text-gray-700 px-2 py-1">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                <path d="M17.5 13.5l3.5 3.5-3.5 3.5-3.5-3.5z"/>
+              </svg>
+              <span class="text-[10px] font-medium mt-0.5">Categories</span>
+            </button>
+
+            <!-- Deal Zone -->
+            <button onclick="showToast('Deal Zone')" class="flex flex-col items-center justify-center text-gray-700 px-2 py-1">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8"/>
+                <path stroke-linecap="round" d="M9 15l6-6M9.5 9.5h.01M14.5 14.5h.01"/>
+              </svg>
+              <span class="text-[10px] font-medium mt-0.5">Deal Zone</span>
+            </button>
+
+            <!-- Britannia Circle -->
+            <button onclick="showToast('Britannia Store')" class="w-11 h-11 rounded-full border border-gray-200 bg-white flex items-center justify-center shadow-xs shrink-0 mr-0.5">
+              <div class="bg-[#007A33] text-white text-[6.5px] font-black px-1.5 py-0.5 rounded-xs tracking-tighter border-b-2 border-[#E31837]">
+                BRITANNIA
+              </div>
+            </button>
+          </nav>
+
+          <!-- Select FINDS Card -->
+          <button onclick="showToast('Zepto Select Finds')" class="tap-scale h-[54px] px-3 rounded-2xl shadow-lg flex items-center gap-1.5 text-left shrink-0 overflow-hidden" style="background: linear-gradient(135deg, #B57B45 0%, #6D3B19 100%);">
+            <div class="leading-none">
+              <div class="text-white font-bold italic text-[14px] tracking-tight">select</div>
+              <div class="text-[#FDE68A] font-bold text-[8.5px] tracking-widest mt-0.5">FINDS</div>
+            </div>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: PROFILE PAGE (Matches Screenshot 2)               -->
+    <!-- ========================================================= -->
+    <section id="view-profile" class="view-screen view-hidden-right bg-[#F4F5FA]">
+      
+      <!-- Top White Header Area with Status Bar -->
+      <div class="bg-white border-b border-gray-100 shrink-0">
+        <!-- iOS Status Bar -->
+        <div class="w-full flex items-center justify-between px-6 pt-3 pb-1.5 text-[15px] font-semibold text-black select-none" style="padding-top: max(12px, var(--safe-top));">
+          <div class="flex items-center gap-1 tracking-tight">
+            <span>10:05</span>
+            <svg class="w-3.5 h-3.5 fill-black" viewBox="0 0 24 24">
+              <path d="M21 3L3 10.53v.98l6.84 2.65L12.48 21h.98L21 3z"/>
+            </svg>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <svg class="w-4 h-3.5 fill-black" viewBox="0 0 18 12">
+              <rect x="0" y="8" width="3" height="4" rx="1"/>
+              <rect x="4.5" y="6" width="3" height="6" rx="1"/>
+              <rect x="9" y="3.5" width="3" height="8.5" rx="1"/>
+              <rect x="13.5" y="0.5" width="3" height="11.5" rx="1"/>
+            </svg>
+            <svg class="w-4 h-3.5 fill-black" viewBox="0 0 16 12">
+              <path d="M8 9.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm-3.6-2.2a5.2 5.2 0 0 1 7.2 0l1.1-1.2a6.8 6.8 0 0 0-9.4 0l1.1 1.2zm-2.8-2.9a9.2 9.2 0 0 1 12.8 0l1.1-1.2a10.8 10.8 0 0 0-15 0l1.1 1.2z"/>
+            </svg>
+            <div class="flex items-center">
+              <div class="relative w-[25px] h-[13px] rounded-[4px] border border-black/40 p-[1px] flex items-center bg-black/15">
+                <div class="h-full w-[52%] bg-black rounded-[2px]"></div>
+                <span class="absolute inset-0 flex items-center justify-center text-[9px] font-bold text-white leading-none">49</span>
+              </div>
+              <div class="w-[1.5px] h-[4px] bg-black/40 rounded-r-sm ml-[1px]"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Bar: Back Button + Profile -->
+        <div class="px-4 py-2.5 flex items-center gap-3.5">
+          <button onclick="navigateTo('home')" aria-label="Back to Home" class="tap-scale w-10 h-10 rounded-full border border-gray-200 bg-white flex items-center justify-center shadow-2xs">
+            <svg class="w-5 h-5 text-gray-900" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+          </button>
+          <h1 class="text-[18px] font-bold text-gray-950">Profile</h1>
+        </div>
+      </div>
+
+      <!-- Scrollable Profile Body -->
+      <div class="flex-1 overflow-y-auto no-scrollbar px-4 pt-5 pb-10">
+        
+        <!-- User Info Header: Purple Avatar + JASH + Phone -->
+        <div class="flex items-center gap-4 mb-5">
+          <div class="w-16 h-16 rounded-full bg-[#E6D5FA] flex items-center justify-center shrink-0 overflow-hidden">
+            <svg class="w-11 h-11 text-[#8B3DFF] mt-2" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-[22px] font-extrabold text-gray-950 tracking-tight leading-tight">JASH</h2>
+            <p class="text-[14px] font-medium text-gray-500 mt-0.5">+91 63042 12425</p>
+          </div>
+        </div>
+
+        <!-- 3 Action Cards Row: Your Orders | Help & Support | Your Wishlist -->
+        <div class="grid grid-cols-3 gap-3 mb-5">
+          <!-- CLICKABLE: Your Orders -->
+          <button id="btn-open-orders" onclick="navigateTo('orders')" class="tap-scale bg-white rounded-2xl py-4 px-2 shadow-2xs border border-gray-100 flex flex-col items-center justify-center text-center hover:border-purple-200 transition">
+            <svg class="w-6 h-6 text-gray-900 mb-2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 12H5L6 7z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 7V5a3 3 0 016 0v2"/>
+            </svg>
+            <span class="text-[13px] font-bold text-gray-900 leading-tight">Your<br/>Orders</span>
+          </button>
+
+          <!-- Help & Support -->
+          <button onclick="showToast('Help & Support')" class="tap-scale bg-white rounded-2xl py-4 px-2 shadow-2xs border border-gray-100 flex flex-col items-center justify-center text-center">
+            <svg class="w-6 h-6 text-gray-900 mb-2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+            </svg>
+            <span class="text-[13px] font-bold text-gray-900 leading-tight">Help &amp;<br/>Support</span>
+          </button>
+
+          <!-- Your Wishlist -->
+          <button onclick="showToast('Your Wishlist is empty')" class="tap-scale bg-white rounded-2xl py-4 px-2 shadow-2xs border border-gray-100 flex flex-col items-center justify-center text-center">
+            <svg class="w-6 h-6 text-gray-900 mb-2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+            </svg>
+            <span class="text-[13px] font-bold text-gray-900 leading-tight">Your<br/>Wishlist</span>
+          </button>
+        </div>
+
+        <!-- INTRODUCING Rewards Card -->
+        <div onclick="showToast('Explore Zepto Rewards')" class="tap-scale bg-white rounded-2xl overflow-hidden shadow-2xs border border-gray-100 mb-4">
+          <div class="relative h-28 flex flex-col items-center justify-center overflow-hidden" style="background: radial-gradient(circle at 50% 50%, #F4EBFF 0%, #EDE2FF 60%, #F9F5FF 100%);">
+            <!-- Decorative Coins & Tickets -->
+            <div class="absolute top-2 left-20 w-7 h-7 rounded-full bg-gradient-to-br from-yellow-300 to-amber-500 shadow-sm transform -rotate-12"></div>
+            <div class="absolute top-3 right-24 w-5 h-5 rounded-full bg-gradient-to-br from-yellow-300 to-amber-500 shadow-sm transform rotate-12"></div>
+            <div class="absolute bottom-2 right-5 w-7 h-7 rounded-full bg-gradient-to-br from-yellow-300 to-amber-500 shadow-sm"></div>
+            <div class="absolute left-6 bottom-5 w-9 h-6 rounded bg-purple-500/80 transform -rotate-12"></div>
+            <div class="absolute right-12 top-8 w-8 h-5 rounded bg-purple-400/70 transform rotate-12"></div>
+
+            <div class="text-[11px] font-bold tracking-[0.18em] text-[#5B358C] uppercase z-10">INTRODUCING</div>
+            <div class="text-[32px] font-black text-[#5B358C] leading-none tracking-tight z-10 mt-0.5">Rewards</div>
+            <div class="text-purple-300 tracking-[0.35em] text-[10px] mt-1.5 z-10">••••••••••••••••••••</div>
+          </div>
+          <div class="px-4 py-3.5 bg-white flex items-center justify-between border-t border-gray-50">
+            <span class="text-[14.5px] font-bold text-gray-900">Explore Rewards</span>
+            <svg class="w-4 h-4 text-gray-800" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Update Available Card -->
+        <div onclick="showToast('App is up to date')" class="tap-scale bg-white rounded-2xl p-4 shadow-2xs border border-gray-100 flex items-center justify-between mb-6">
+          <div class="flex items-center gap-3.5">
+            <!-- Gear Refresh Icon -->
+            <div class="w-9 h-9 flex items-center justify-center text-gray-800 shrink-0">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-[14.5px] font-bold text-gray-900">Update Available</div>
+              <div class="text-[12.5px] text-gray-500 leading-snug mt-0.5">Enjoy a more seamless shopping<br/>experience</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="bg-[#23A55A] text-white text-[11px] font-bold px-2.5 py-0.5 rounded-md">New</span>
+            <svg class="w-4 h-4 text-[#FF3269]" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Money Center -->
+        <h3 class="text-[16px] font-extrabold text-gray-950 mb-3 px-0.5">Money Center</h3>
+        <div class="bg-white rounded-2xl shadow-2xs border border-gray-100 divide-y divide-dashed divide-gray-200 mb-6">
+          <!-- Row 1: Zepto Cash & Gift Card -->
+          <div onclick="showToast('Zepto Cash Balance: ₹0')" class="tap-scale px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3.5">
+              <svg class="w-5 h-5 text-gray-800" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="3" y="6" width="18" height="13" rx="2"/>
+                <path d="M16 12h5v3h-5a1.5 1.5 0 010-3z"/>
+              </svg>
+              <span class="text-[14.5px] font-semibold text-gray-900">Zepto Cash &amp; Gift Card</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[14.5px] font-extrabold text-gray-950">₹0</span>
+              <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Row 2: Z-Coins -->
+          <div onclick="showToast('Z-Coins Balance: 0')" class="tap-scale px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3.5">
+              <div class="w-5 h-5 rounded-full border-2 border-gray-800 flex items-center justify-center text-[10px] font-black text-gray-900">Z</div>
+              <span class="text-[14.5px] font-semibold text-gray-900">Z-Coins</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-black text-amber-950" style="background: radial-gradient(circle at 30% 30%, #FFE27A, #C98A1E);">Z</div>
+              <span class="text-[14.5px] font-extrabold text-gray-950">0</span>
+              <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Your Information Section -->
+        <h3 class="text-[16px] font-extrabold text-gray-950 mb-3 px-0.5">Your Information</h3>
+        <div class="bg-white rounded-2xl shadow-2xs border border-gray-100 divide-y divide-gray-100">
+          <div onclick="showToast('Saved Addresses: Home - a block room no 305')" class="tap-scale px-4 py-3.5 flex items-center justify-between">
+            <span class="text-[14px] font-semibold text-gray-800">Saved Addresses</span>
+            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </div>
+          <div onclick="showToast('Payment Management')" class="tap-scale px-4 py-3.5 flex items-center justify-between">
+            <span class="text-[14px] font-semibold text-gray-800">Payment Management</span>
+            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================================= -->
+    <!-- VIEW 3: YOUR ORDERS PAGE (Matches Screenshot 3 + Red Bull)-->
+    <!-- ========================================================= -->
+    <section id="view-orders" class="view-screen view-hidden-right bg-[#F3F4F9]">
+      
+      <!-- Top White Header -->
+      <div class="bg-white border-b border-gray-100 shrink-0">
+        <!-- iOS Status Bar -->
+        <div class="w-full flex items-center justify-between px-6 pt-3 pb-1.5 text-[15px] font-semibold text-black select-none" style="padding-top: max(12px, var(--safe-top));">
+          <div class="flex items-center gap-1 tracking-tight">
+            <span>10:06</span>
+            <svg class="w-3.5 h-3.5 fill-black" viewBox="0 0 24 24">
+              <path d="M21 3L3 10.53v.98l6.84 2.65L12.48 21h.98L21 3z"/>
+            </svg>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <svg class="w-4 h-3.5 fill-black" viewBox="0 0 18 12">
+              <rect x="0" y="8" width="3" height="4" rx="1"/>
+              <rect x="4.5" y="6" width="3" height="6" rx="1"/>
+              <rect x="9" y="3.5" width="3" height="8.5" rx="1"/>
+              <rect x="13.5" y="0.5" width="3" height="11.5" rx="1"/>
+            </svg>
+            <svg class="w-4 h-3.5 fill-black" viewBox="0 0 16 12">
+              <path d="M8 9.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm-3.6-2.2a5.2 5.2 0 0 1 7.2 0l1.1-1.2a6.8 6.8 0 0 0-9.4 0l1.1 1.2zm-2.8-2.9a9.2 9.2 0 0 1 12.8 0l1.1-1.2a10.8 10.8 0 0 0-15 0l1.1 1.2z"/>
+            </svg>
+            <div class="flex items-center">
+              <div class="relative w-[25px] h-[13px] rounded-[4px] border border-black/40 p-[1px] flex items-center bg-black/15">
+                <div class="h-full w-[52%] bg-black rounded-[2px]"></div>
+                <span class="absolute inset-0 flex items-center justify-center text-[9px] font-bold text-white leading-none">49</span>
+              </div>
+              <div class="w-[1.5px] h-[4px] bg-black/40 rounded-r-sm ml-[1px]"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Bar: Back Button + Your Orders -->
+        <div class="px-4 py-2.5 flex items-center gap-3.5">
+          <button onclick="navigateTo('profile')" aria-label="Back to Profile" class="tap-scale w-10 h-10 rounded-full border border-gray-200 bg-white flex items-center justify-center shadow-2xs">
+            <svg class="w-5 h-5 text-gray-900" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+          </button>
+          <h1 class="text-[18px] font-bold text-gray-950">Your Orders</h1>
+        </div>
+      </div>
+
+      <!-- Scrollable Orders Feed -->
+      <div class="flex-1 overflow-y-auto no-scrollbar px-3.5 pt-3.5 pb-28 space-y-3.5">
+        
+        <!-- ======================================================= -->
+        <!-- LATEST ORDER CARD (CUSTOM): RED BULL ₹293 @ 4:30 AM     -->
+        <!-- ======================================================= -->
+        <article onclick="openOrderDetail('redbull')" class="tap-scale bg-white rounded-2xl shadow-2xs border border-gray-100 overflow-hidden cursor-pointer">
+          <div class="p-4 pb-3.5">
+            <!-- Header Row -->
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[15.5px] font-extrabold text-gray-950">Order delivered</span>
+                  <!-- Green Checkmark Circle -->
+                  <span class="w-4 h-4 rounded-full bg-[#16A34A] text-white inline-flex items-center justify-center">
+                    <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                    </svg>
+                  </span>
+                </div>
+                <p class="text-[12.5px] text-gray-500 mt-0.5">Placed at 26th Dec 2026, 04:30 am</p>
+              </div>
+
+              <!-- Price + 3-Dots Button -->
+              <div class="flex items-center gap-2">
+                <span class="text-[16px] font-extrabold text-gray-950">₹293</span>
+                <button onclick="event.stopPropagation(); openOrderDetail('redbull')" class="w-7 h-7 rounded-full border border-gray-200 flex items-center justify-center text-gray-600">
+                  <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="6" r="1.8"/>
+                    <circle cx="12" cy="12" r="1.8"/>
+                    <circle cx="12" cy="18" r="1.8"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Single Item Thumbnail: Red Bull Energy Drink Can (Matches attached Red Bull image) -->
+            <div class="mt-3.5 flex items-center gap-2.5">
+              <div class="w-14 h-14 rounded-xl border border-gray-200 bg-white p-1 flex items-center justify-center shadow-2xs overflow-hidden">
+                <img data-asset="redbull" alt="Red Bull Energy Drink" class="w-full h-full object-contain" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Footer: Rate Order | Order Again -->
+          <div class="grid grid-cols-2 border-t border-gray-100 divide-x divide-gray-100">
+            <button onclick="event.stopPropagation(); showToast('Rating Red Bull order')" class="py-3 text-[13.5px] font-bold text-gray-900 hover:bg-gray-50 transition">
+              Rate Order
+            </button>
+            <button onclick="event.stopPropagation(); showToast('Added Red Bull Energy Drink (₹293) to cart!')" class="py-3 text-[13.5px] font-bold text-[#FF3269] hover:bg-pink-50/50 transition">
+              Order Again
+            </button>
+          </div>
+        </article>
+
+
+        <!-- ======================================================= -->
+        <!-- SECOND ORDER CARD (FROM SAMPLE IMAGE): ₹498 @ 25th Dec  -->
+        <!-- ======================================================= -->
+        <article onclick="openOrderDetail('dec25')" class="tap-scale bg-white rounded-2xl shadow-2xs border border-gray-100 overflow-hidden cursor-pointer">
+          <div class="p-4 pb-3.5">
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[15.5px] font-extrabold text-gray-950">Order delivered</span>
+                  <span class="w-4 h-4 rounded-full bg-[#16A34A] text-white inline-flex items-center justify-center">
+                    <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                    </svg>
+                  </span>
+                </div>
+                <p class="text-[12.5px] text-gray-500 mt-0.5">Placed at 25th Dec 2026, 06:21 am</p>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span class="text-[16px] font-extrabold text-gray-950">₹498</span>
+                <button onclick="event.stopPropagation(); openOrderDetail('dec25')" class="w-7 h-7 rounded-full border border-gray-200 flex items-center justify-center text-gray-600">
+                  <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="6" r="1.8"/>
+                    <circle cx="12" cy="12" r="1.8"/>
+                    <circle cx="12" cy="18" r="1.8"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- 4 Item Thumbnails matching Screenshot 3 -->
+            <div class="mt-3.5 flex items-center gap-2.5 overflow-x-auto no-scrollbar">
+              <!-- Item 1: Green Lay's Pack -->
+              <div class="w-14 h-14 rounded-xl border border-gray-200 bg-white p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                <img data-asset="lays_green" alt="Lay's Cream & Onion" class="w-full h-full object-contain" />
+              </div>
+
+              <!-- Item 2: White Snack Pouch Back -->
+              <div class="w-14 h-14 rounded-xl border border-gray-200 bg-white p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                <img data-asset="white_pouch" alt="Snack Pouch" class="w-full h-full object-contain" />
+              </div>
+
+              <!-- Item 3: Green Pringles Big Stack -->
+              <div class="w-14 h-14 rounded-xl border border-gray-200 bg-white p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                <img data-asset="pringles" alt="Pringles Sour Cream & Onion" class="w-full h-full object-contain" />
+              </div>
+
+              <!-- Item 4: Red KitKat Minis -->
+              <div class="w-14 h-14 rounded-xl border border-gray-200 bg-white p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                <img data-asset="kitkat" alt="KitKat Minis" class="w-full h-full object-contain" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Footer -->
+          <div class="grid grid-cols-2 border-t border-gray-100 divide-x divide-gray-100">
+            <button onclick="event.stopPropagation(); showToast('Rating 25th Dec order')" class="py-3 text-[13.5px] font-bold text-gray-900 hover:bg-gray-50 transition">
+              Rate Order
+            </button>
+            <button onclick="event.stopPropagation(); showToast('Re-ordering 4 items (₹498)')" class="py-3 text-[13.5px] font-bold text-[#FF3269] hover:bg-pink-50/50 transition">
+              Order Again
+            </button>
+          </div>
+        </article>
+
+
+        <!-- ======================================================= -->
+        <!-- FEATURED FOR YOU CAROUSEL (Matches Screenshot 3)        -->
+        <!-- ======================================================= -->
+        <section class="bg-white rounded-2xl p-3.5 shadow-2xs border border-gray-100">
+          <h2 class="text-[16px] font-extrabold text-gray-950 mb-3">Featured for you</h2>
+
+          <div class="flex gap-3 overflow-x-auto no-scrollbar pb-1">
+            
+            <!-- Product 1: CeraVe Moisturizing Lotion -->
+            <div class="w-[152px] shrink-0 flex flex-col">
+              <div class="relative h-36 rounded-2xl bg-[#DDF0FF] p-2 flex items-center justify-center overflow-hidden">
+                <!-- select > badge -->
+                <span class="absolute top-0 left-0 bg-[#6D3B19] text-white text-[10px] font-bold italic px-2 py-0.5 rounded-br-xl">
+                  select ›
+                </span>
+                <!-- Wishlist Heart -->
+                <button onclick="showToast('Added CeraVe to wishlist')" class="absolute top-2 right-2 z-10 text-gray-400 hover:text-pink-500">
+                  <svg class="w-4 h-4 fill-white stroke-gray-400" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </button>
+                <!-- CeraVe Bottle Photorealistic Image -->
+                <img data-asset="cerave" alt="CeraVe Moisturising Lotion" class="w-24 h-32 object-contain mt-2" />
+                <!-- Ad Badge -->
+                <span class="absolute bottom-2 left-2 bg-white/90 text-gray-500 text-[9.5px] font-semibold px-1.5 py-0.5 rounded">Ad</span>
+                <!-- Add + Button -->
+                <button onclick="showToast('Added CeraVe Lotion (₹1199)')" class="tap-scale absolute bottom-2 right-2 w-9 h-9 rounded-xl bg-white border-2 border-[#FF3269] text-[#FF3269] flex items-center justify-center shadow-sm font-bold text-xl leading-none">
+                  +
+                </button>
+              </div>
+
+              <!-- Price Row -->
+              <div class="flex items-center gap-1.5 mt-2">
+                <span class="bg-[#187A2F] text-white text-[12px] font-extrabold px-2 py-0.5 rounded-md">₹1199</span>
+                <span class="text-[11px] text-gray-400 line-through">₹1359</span>
+              </div>
+              <div class="text-[10.5px] font-bold text-[#187A2F] mt-0.5">₹160 OFF</div>
+              <div class="text-[12px] font-semibold text-gray-900 leading-snug line-clamp-3 mt-0.5">
+                CeraVe Moisturizing Lotion for Normal to Dry Skin with Ceram...
+              </div>
+              <div class="text-[11px] text-gray-500 mt-1">236 ml</div>
+              <div class="text-[10px] font-semibold text-[#A16207] mt-1 truncate">For dry skin •</div>
+              <div class="text-[10px] font-semibold text-[#A16207] truncate">Moisturises skin</div>
+              <div class="flex items-center gap-1 text-[10.5px] text-gray-500 mt-1">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <span>23 mins</span>
+              </div>
+            </div>
+
+            <!-- Product 2: Cadbury Bournville Cranberry -->
+            <div class="w-[152px] shrink-0 flex flex-col">
+              <div class="relative h-36 rounded-2xl bg-[#FCE4EC] p-2 flex items-center justify-center overflow-hidden">
+                <span class="absolute top-0 left-0 bg-[#6D3B19] text-white text-[10px] font-bold italic px-2 py-0.5 rounded-br-xl">
+                  select ›
+                </span>
+                <button onclick="showToast('Added Bournville to wishlist')" class="absolute top-2 right-2 text-gray-400 hover:text-pink-500">
+                  <svg class="w-4 h-4 fill-white stroke-gray-400" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </button>
+                <!-- Bournville Dark Bar SVG -->
+                <svg viewBox="0 0 80 110" class="w-20 h-28 mt-1">
+                  <rect x="22" y="10" width="38" height="90" rx="2" fill="#2A0F14"/>
+                  <polygon points="22,22 60,14 60,46 22,54" fill="#9D174D"/>
+                <button onclick="showToast('Added Bournville to wishlist')" class="absolute top-2 right-2 z-10 text-gray-400 hover:text-pink-500">
+                  <svg class="w-4 h-4 fill-white stroke-gray-400" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </button>
+                <!-- Bournville Dark Bar Photorealistic Image -->
+                <img data-asset="bournville" alt="Cadbury Bournville Cranberry" class="w-24 h-32 object-contain mt-1" />
+                <span class="absolute bottom-2 left-2 bg-white/90 text-gray-500 text-[9.5px] font-semibold px-1.5 py-0.5 rounded">Ad</span>
+                <button onclick="showToast('Added Bournville Cranberry (₹129)')" class="tap-scale absolute bottom-2 right-2 w-9 h-9 rounded-xl bg-white border-2 border-[#FF3269] text-[#FF3269] flex items-center justify-center shadow-sm font-bold text-xl leading-none">
+                  +
+                </button>
+              </div>
+
+              <div class="flex items-center gap-1.5 mt-2">
+                <span class="bg-[#187A2F] text-white text-[12px] font-extrabold px-2 py-0.5 rounded-md">₹129</span>
+                <span class="text-[11px] text-gray-400 line-through">₹135</span>
+              </div>
+              <div class="text-[10.5px] font-bold text-[#187A2F] mt-0.5">₹6 OFF</div>
+              <div class="text-[12px] font-semibold text-gray-900 leading-snug line-clamp-3 mt-0.5">
+                Cadbury Bournville Cranberry 50% Dark Chocolate Bar
+              </div>
+              <div class="text-[11px] text-gray-500 mt-1">78 g</div>
+              <div class="text-[10px] font-semibold text-[#A16207] mt-1">Cranberry</div>
+              <div class="flex items-center gap-1 text-[10.5px] text-gray-500 mt-1">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <span>5 mins</span>
+              </div>
+            </div>
+
+            <!-- Product 3: Milky Mist Yogurt (Partially visible on right like Screenshot 3) -->
+            <div class="w-[140px] shrink-0 flex flex-col">
+              <div class="relative h-36 rounded-2xl bg-[#DDF0FF] p-2 flex items-center justify-center overflow-hidden">
+                <span class="absolute top-0 left-0 bg-[#6D3B19] text-white text-[10px] font-bold italic px-2 py-0.5 rounded-br-xl">
+                  select ›
+                </span>
+                <img data-asset="yogurt" alt="Milky Mist Greek Yogurt" class="w-20 h-28 object-contain mt-2" />
+                <span class="absolute bottom-2 left-2 bg-white/90 text-gray-500 text-[9.5px] font-semibold px-1.5 py-0.5 rounded">Ad</span>
+              </div>
+              <div class="flex items-center gap-1.5 mt-2">
+                <span class="bg-[#187A2F] text-white text-[12px] font-extrabold px-2 py-0.5 rounded-md">₹53</span>
+              </div>
+              <div class="text-[10.5px] font-bold text-[#187A2F] mt-0.5">₹2 OFF</div>
+              <div class="text-[12px] font-semibold text-gray-900 leading-snug mt-0.5">
+                Milky Mist Greek Yogurt
+              </div>
+              <div class="text-[11px] text-gray-500 mt-1">100 g</div>
+              <div class="text-[10px] font-semibold text-[#A16207] mt-1">High protein</div>
+              <div class="flex items-center gap-1 text-[10.5px] text-gray-500 mt-1">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <span>5 mins</span>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- ======================================================= -->
+        <!-- THIRD ORDER CARD (BOTTOM OF SAMPLE IMAGE): ₹492 @ 24 Dec-->
+        <!-- ======================================================= -->
+        <article onclick="openOrderDetail('dec24')" class="tap-scale bg-white rounded-2xl shadow-2xs border border-gray-100 overflow-hidden cursor-pointer">
+          <div class="p-4 pb-3.5">
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[15.5px] font-extrabold text-gray-950">Order delivered</span>
+                  <span class="w-4 h-4 rounded-full bg-[#16A34A] text-white inline-flex items-center justify-center">
+                    <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                    </svg>
+                  </span>
+                </div>
+                <p class="text-[12.5px] text-gray-500 mt-0.5">Placed at 24th Dec 2026, 10:11 am</p>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span class="text-[16px] font-extrabold text-gray-950">₹492</span>
+                <button onclick="event.stopPropagation(); openOrderDetail('dec24')" class="w-7 h-7 rounded-full border border-gray-200 flex items-center justify-center text-gray-600">
+                  <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="6" r="1.8"/>
+                    <circle cx="12" cy="12" r="1.8"/>
+                    <circle cx="12" cy="18" r="1.8"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-3.5 flex items-center gap-2.5">
+              <div class="w-14 h-14 rounded-xl border border-gray-200 bg-white p-1 flex items-center justify-center overflow-hidden">
+                <img data-asset="lays_blue" alt="Lay's Magic Masala" class="w-full h-full object-contain" />
+              </div>
+              <div class="w-14 h-14 rounded-xl border border-gray-200 bg-white p-1 flex items-center justify-center overflow-hidden">
+                <img data-asset="campa_can" alt="Campa Cola" class="w-full h-full object-contain" />
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 border-t border-gray-100 divide-x divide-gray-100">
+            <button onclick="event.stopPropagation(); showToast('Rating 24th Dec order')" class="py-3 text-[13.5px] font-bold text-gray-900 hover:bg-gray-50 transition">
+              Rate Order
+            </button>
+            <button onclick="event.stopPropagation(); showToast('Re-ordering 24th Dec items (₹492)')" class="py-3 text-[13.5px] font-bold text-[#FF3269] hover:bg-pink-50/50 transition">
+              Order Again
+            </button>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Sticky Bottom Free Delivery Banner on Your Orders Page -->
+      <div class="absolute bottom-0 inset-x-0 z-20 px-2.5 pt-2 bg-gradient-to-t from-white via-white/95 to-transparent" style="padding-bottom: max(10px, var(--safe-bottom));">
+        <div class="bg-white rounded-2xl shadow-lg border border-gray-100 px-3.5 py-2.5 flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 text-gray-800" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <circle cx="6" cy="17" r="2.5"/>
+              <circle cx="18" cy="17" r="2.5"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 17h7M14 7h3l2 7M9 17V11h4l2 6"/>
+            </svg>
+          </div>
+          <div class="flex-1">
+            <div class="text-[13px] font-bold text-gray-900 flex items-center gap-1">
+              <span>Shop for ₹199</span>
+              <span>→</span>
+              <span>Unlock free delivery</span>
+            </div>
+            <div class="w-full h-1.5 bg-gray-200 rounded-full mt-1.5 overflow-hidden">
+              <div class="w-[3%] h-full bg-gray-900 rounded-full"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- ========================================================= -->
+    <!-- ORDER SUMMARY BOTTOM SHEET MODAL (Interactive Detail View)-->
+    <!-- ========================================================= -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden items-end justify-center">
+      <div onclick="closeOrderDetail()" class="modal-backdrop absolute inset-0 bg-black/45 backdrop-blur-[1px]"></div>
+      <div class="modal-sheet relative w-full max-w-[430px] bg-white rounded-t-3xl p-5 shadow-2xl z-10" style="padding-bottom: max(24px, var(--safe-bottom));">
+        <div class="w-10 h-1 bg-gray-300 rounded-full mx-auto mb-4"></div>
+        <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <h3 id="modal-order-title" class="text-[17px] font-extrabold text-gray-950">Order Summary</h3>
+              <span class="bg-green-100 text-green-700 text-[11px] font-bold px-2 py-0.5 rounded-full">Delivered</span>
+            </div>
+            <p id="modal-order-time" class="text-[12.5px] text-gray-500 mt-0.5">Placed at 26th Dec 2026, 04:30 am</p>
+          </div>
+          <button onclick="closeOrderDetail()" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 font-bold">✕</button>
+        </div>
+
+        <div id="modal-order-items" class="py-3.5 space-y-3">
+          <!-- Populated via JS -->
+        </div>
+
+        <div class="border-t border-dashed border-gray-200 pt-3 flex items-center justify-between">
+          <span class="text-[14px] font-bold text-gray-700">Total Paid</span>
+          <span id="modal-order-total" class="text-[18px] font-black text-gray-950">₹293</span>
+        </div>
+
+        <button onclick="closeOrderDetail(); showToast('Order added to cart!')" class="tap-scale w-full mt-4 bg-[#FF3269] text-white font-bold text-[15px] py-3.5 rounded-2xl shadow-md">
+          Order Again
+        </button>
+      </div>
+    </div>
+
+    <!-- Subtle Floating Toast Notification -->
+    <div id="toast-pill" class="pointer-events-none fixed bottom-24 left-1/2 -translate-x-1/2 z-50 opacity-0 transition-opacity duration-200">
+      <div id="toast-text" class="bg-gray-900/90 text-white text-[12.5px] font-semibold px-4 py-2 rounded-full shadow-lg whitespace-nowrap">
+        Notification
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Track current active view ('home' | 'profile' | 'orders')
+    let currentView = 'home';
+
+    // Hide simulated status bar if running as an added-to-homescreen standalone iOS PWA
+    if (window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches) {
+      document.querySelectorAll('[id^="ios-statusbar"], .select-none').forEach(el => {
+        if (el.textContent.includes('10:05') || el.textContent.includes('10:06')) {
+          el.style.display = 'none';
+        }
+      });
+    }
+
+    /**
+     * Smooth iOS-style screen navigation between Home, Profile, and Your Orders
+     */
+    function navigateTo(target) {
+      const views = {
+        home: document.getElementById('view-home'),
+        profile: document.getElementById('view-profile'),
+        orders: document.getElementById('view-orders')
+      };
+
+      const themeMeta = document.getElementById('theme-color-meta');
+
+      if (target === 'home') {
+        views.home.className = 'view-screen view-active home-bg-gradient';
+        views.profile.className = 'view-screen view-hidden-right bg-[#F4F5FA]';
+        views.orders.className = 'view-screen view-hidden-right bg-[#F3F4F9]';
+        if (themeMeta) themeMeta.setAttribute('content', '#E2E9FF');
+      } else if (target === 'profile') {
+        views.home.className = 'view-screen view-hidden-left home-bg-gradient';
+        views.profile.className = 'view-screen view-active bg-[#F4F5FA]';
+        views.orders.className = 'view-screen view-hidden-right bg-[#F3F4F9]';
+        if (themeMeta) themeMeta.setAttribute('content', '#FFFFFF');
+      } else if (target === 'orders') {
+        views.home.className = 'view-screen view-hidden-left home-bg-gradient';
+        views.profile.className = 'view-screen view-hidden-left bg-[#F4F5FA]';
+        views.orders.className = 'view-screen view-active bg-[#F3F4F9]';
+        if (themeMeta) themeMeta.setAttribute('content', '#FFFFFF');
+      }
+
+      currentView = target;
+    }
+
+    /**
+     * Interactive Star Rating on the Home Screen floating bar
+     */
+    function rateHomeOrder(stars) {
+      const buttons = document.querySelectorAll('#home-rating-stars .star-btn');
+      buttons.forEach((btn, index) => {
+        const svg = btn.querySelector('svg');
+        if (index < stars) {
+          svg.setAttribute('fill', '#FBBF24');
+          svg.setAttribute('stroke', '#F59E0B');
+        } else {
+          svg.setAttribute('fill', 'none');
+          svg.setAttribute('stroke', 'currentColor');
+        }
+      });
+      showToast(`Thanks for rating ${stars} ★`);
+    }
+
+    /**
+     * Order Details Bottom Sheet Data & Handlers
+     */
+    const orderData = {
+      redbull: {
+        id: 'Order #ZPT-904821',
+        time: 'Placed at 26th Dec 2026, 04:30 am',
+        total: '₹293',
+        items: [
+          { name: 'Red Bull Energy Drink', qty: '1 unit (250 ml)', price: '₹293', asset: 'redbull' }
+        ]
+      },
+      dec25: {
+        id: 'Order #ZPT-903114',
+        time: 'Placed at 25th Dec 2026, 06:21 am',
+        total: '₹498',
+        items: [
+          { name: "Lay's American Style Cream & Onion", qty: '1 pack', price: '₹50', asset: 'lays_green' },
+          { name: 'Classic Salted Snacks Pouch', qty: '1 pack', price: '₹99', asset: 'white_pouch' },
+          { name: 'Pringles Sour Cream & Onion Big Stack', qty: '1 tub', price: '₹199', asset: 'pringles' },
+          { name: 'Nestlé KitKat Minis Share Bag', qty: '1 pack', price: '₹150', asset: 'kitkat' }
+        ]
+      },
+      dec24: {
+        id: 'Order #ZPT-901980',
+        time: 'Placed at 24th Dec 2026, 10:11 am',
+        total: '₹492',
+        items: [
+          { name: "Lay's India's Magic Masala", qty: '2 packs', price: '₹100', asset: 'lays_blue' },
+          { name: 'Campa Cola Zero Sugar Can', qty: '2 cans', price: '₹392', asset: 'campa_can' }
+        ]
+      }
+    };
+
+    function openOrderDetail(key) {
+      const data = orderData[key];
+      if (!data) return;
+
+      document.getElementById('modal-order-title').textContent = data.id;
+      document.getElementById('modal-order-time').textContent = data.time;
+      document.getElementById('modal-order-total').textContent = data.total;
+
+      const listEl = document.getElementById('modal-order-items');
+      listEl.innerHTML = data.items.map(item => `
+        <div class="flex items-center justify-between text-[13.5px]">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl border border-gray-200 bg-white p-1 flex items-center justify-center shrink-0">
+              <img src="${ASSET_CACHE[item.asset] || ''}" alt="${item.name}" class="w-full h-full object-contain" />
+            </div>
+            <div>
+              <div class="font-bold text-gray-900">${item.name}</div>
+              <div class="text-[12px] text-gray-500">${item.qty}</div>
+            </div>
+          </div>
+          <span class="font-bold text-gray-900">${item.price}</span>
+        </div>
+      `).join('');
+
+      const modal = document.getElementById('order-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeOrderDetail() {
+      const modal = document.getElementById('order-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /**
+     * Toast Feedback Helper
+     */
+    let toastTimer = null;
+    function showToast(msg) {
+      const pill = document.getElementById('toast-pill');
+      const text = document.getElementById('toast-text');
+      text.textContent = msg;
+      pill.style.opacity = '1';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        pill.style.opacity = '0';
+      }, 2000);
+    }
+
+    /**
+     * =========================================================================
+     * PHOTOREALISTIC HIGH-DPI CANVAS PRODUCT ASSET RENDERER
+     * Renders crisp, shaded, studio-lit PNG data-URIs for every single product
+     * matching the exact screenshots (Red Bull 250ml can, Lay's, Pringles,
+     * KitKat, CeraVe, Bournville, Milky Mist, Campa Cola, Staycation cards).
+     * =========================================================================
+     */
+    const ASSET_CACHE = {};
+
+    function makeCanvas(w, h, drawFn) {
+      const dpr = 3; // Ultra-crisp Retina 3x rendering
+      const c = document.createElement('canvas');
+      c.width = w * dpr;
+      c.height = h * dpr;
+      const ctx = c.getContext('2d');
+      ctx.scale(dpr, dpr);
+      drawFn(ctx, w, h);
+      return c.toDataURL('image/png');
+    }
+
+    function rr(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    // 1. EXACT RED BULL 250ML SILVER & ROYAL BLUE ENERGY DRINK CAN
+    function drawRedBull(ctx, w, h) {
+      const cx = w / 2;
+      const canW = 46;
+      const canX = cx - canW / 2;
+      const topY = 10;
+      const bodyH = 128;
+
+      // Ground contact shadow
+      const sh = ctx.createRadialGradient(cx, topY + bodyH + 5, 2, cx, topY + bodyH + 5, 26);
+      sh.addColorStop(0, 'rgba(0,0,0,0.32)');
+      sh.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = sh;
+      ctx.beginPath();
+      ctx.ellipse(cx, topY + bodyH + 5, 25, 4.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Top metallic silver lid & tapered neck
+      ctx.fillStyle = '#94A3B8';
+      rr(ctx, canX + 2, topY - 2, canW - 4, 6, 2.5);
+      ctx.fill();
+      const lidGrad = ctx.createLinearGradient(canX, 0, canX + canW, 0);
+      lidGrad.addColorStop(0, '#9CA3AF');
+      lidGrad.addColorStop(0.35, '#F8FAFC');
+      lidGrad.addColorStop(0.7, '#CBD5E1');
+      lidGrad.addColorStop(1, '#64748B');
+      ctx.fillStyle = lidGrad;
+      ctx.beginPath();
+      ctx.moveTo(canX + 3, topY + 2);
+      ctx.lineTo(canX + canW - 3, topY + 2);
+      ctx.lineTo(canX + canW, topY + 8);
+      ctx.lineTo(canX, topY + 8);
+      ctx.closePath();
+      ctx.fill();
+
+      // Bottom silver base rim
+      ctx.fillStyle = lidGrad;
+      ctx.beginPath();
+      ctx.moveTo(canX, topY + bodyH - 4);
+      ctx.lineTo(canX + canW, topY + bodyH - 4);
+      ctx.lineTo(canX + canW - 3, topY + bodyH + 3);
+      ctx.lineTo(canX + 3, topY + bodyH + 3);
+      ctx.closePath();
+      ctx.fill();
+
+      // Clip main cylindrical body
+      ctx.save();
+      rr(ctx, canX, topY + 7, canW, bodyH - 11, 2);
+      ctx.clip();
+
+      // Base metallic silver background
+      const silGrad = ctx.createLinearGradient(canX, 0, canX + canW, 0);
+      silGrad.addColorStop(0, '#CBD5E1');
+      silGrad.addColorStop(0.28, '#FFFFFF');
+      silGrad.addColorStop(0.68, '#E2E8F0');
+      silGrad.addColorStop(1, '#94A3B8');
+      ctx.fillStyle = silGrad;
+      ctx.fillRect(canX, topY + 7, canW, bodyH);
+
+      // Classic Diagonal Royal Blue Quadrants (Top-Left & Bottom-Right)
+      const blueGrad = ctx.createLinearGradient(canX, 0, canX + canW, 0);
+      blueGrad.addColorStop(0, '#172554');
+      blueGrad.addColorStop(0.32, '#2447B2');
+      blueGrad.addColorStop(0.75, '#1E3A8A');
+      blueGrad.addColorStop(1, '#0F172A');
+      ctx.fillStyle = blueGrad;
+
+      // Top-left blue quadrant
+      ctx.beginPath();
+      ctx.moveTo(canX, topY + 7);
+      ctx.lineTo(canX + canW * 0.72, topY + 7);
+      ctx.lineTo(canX + canW * 0.54, topY + 72);
+      ctx.lineTo(canX, topY + 72);
+      ctx.closePath();
+      ctx.fill();
+
+      // Bottom-right blue quadrant
+      ctx.beginPath();
+      ctx.moveTo(canX + canW * 0.54, topY + 72);
+      ctx.lineTo(canX + canW, topY + 72);
+      ctx.lineTo(canX + canW, topY + bodyH - 9);
+      ctx.lineTo(canX + canW * 0.34, topY + bodyH - 9);
+      ctx.closePath();
+      ctx.fill();
+
+      // Bottom dark blue & white info strip
+      ctx.fillStyle = '#1E3A8A';
+      ctx.fillRect(canX, topY + bodyH - 10, canW * 0.36, 7);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(canX + canW * 0.36, topY + bodyH - 10, canW * 0.64, 7);
+      ctx.fillStyle = '#1E3A8A';
+      ctx.font = 'bold 3.2px Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('Vitalizes Body and Mind', canX + canW * 0.38, topY + bodyH - 5.2);
+
+      // Green Vegetarian Symbol & top micro-text
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(canX + 3, topY + 11, 5, 5);
+      ctx.strokeStyle = '#16A34A';
+      ctx.lineWidth = 0.7;
+      ctx.strokeRect(canX + 3, topY + 11, 5, 5);
+      ctx.fillStyle = '#16A34A';
+      ctx.beginPath();
+      ctx.arc(canX + 5.5, topY + 13.5, 1.3, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.font = '600 3.3px Inter, sans-serif';
+      ctx.fillText('Caffeinated Beverage', canX + 10, topY + 13.5);
+      ctx.fillText('Serve chilled', canX + 10, topY + 17.5);
+
+      // "Red Bull" Bold Crimson Typography across center
+      ctx.font = '900 13.5px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#C8102E';
+      ctx.fillText('Red Bull', cx, topY + 60);
+
+      // Golden Sun Circle + Charging Red Bulls Silhouette
+      ctx.fillStyle = '#FACC15';
+      ctx.beginPath();
+      ctx.arc(cx, topY + 69, 4.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Left Bull
+      ctx.fillStyle = '#DC2626';
+      ctx.beginPath();
+      ctx.moveTo(cx - 12, topY + 71);
+      ctx.quadraticCurveTo(cx - 6, topY + 65, cx - 1.5, topY + 69);
+      ctx.lineTo(cx - 3, topY + 73);
+      ctx.lineTo(cx - 11, topY + 73);
+      ctx.closePath();
+      ctx.fill();
+
+      // Right Bull
+      ctx.beginPath();
+      ctx.moveTo(cx + 12, topY + 71);
+      ctx.quadraticCurveTo(cx + 6, topY + 65, cx + 1.5, topY + 69);
+      ctx.lineTo(cx + 3, topY + 73);
+      ctx.lineTo(cx + 11, topY + 73);
+      ctx.closePath();
+      ctx.fill();
+
+      // "ENERGY DRINK" subtext
+      ctx.fillStyle = '#334155';
+      ctx.font = '800 5.3px Inter, sans-serif';
+      ctx.fillText('ENERGY DRINK', cx, topY + 81);
+
+      // Cylindrical Specular Highlight & Edge Shading for 3D realism
+      const cylShade = ctx.createLinearGradient(canX, 0, canX + canW, 0);
+      cylShade.addColorStop(0, 'rgba(0,0,0,0.22)');
+      cylShade.addColorStop(0.18, 'rgba(255,255,255,0.28)');
+      cylShade.addColorStop(0.32, 'rgba(255,255,255,0.05)');
+      cylShade.addColorStop(0.82, 'rgba(0,0,0,0.04)');
+      cylShade.addColorStop(1, 'rgba(0,0,0,0.26)');
+      ctx.fillStyle = cylShade;
+      ctx.fillRect(canX, topY + 7, canW, bodyH);
+
+      ctx.restore();
+    }
+
+    // 2. LAY'S AMERICAN STYLE CREAM & ONION (GREEN PACK)
+    function drawLaysGreen(ctx, w, h) {
+      const cx = w / 2;
+      // Pillow bag shape
+      const g = ctx.createLinearGradient(16, 10, w - 16, h - 10);
+      g.addColorStop(0, '#84CC16');
+      g.addColorStop(0.5, '#65A30D');
+      g.addColorStop(1, '#3F6212');
+      ctx.fillStyle = g;
+      rr(ctx, 18, 10, w - 36, h - 20, 10);
+      ctx.fill();
+
+      // Crimp top & bottom
+      ctx.fillStyle = '#4D7C0F';
+      ctx.fillRect(18, 10, w - 36, 7);
+      ctx.fillRect(18, h - 17, w - 36, 7);
+
+      // NO Artificial Colours badge top right
+      ctx.fillStyle = '#14532D';
+      rr(ctx, w - 42, 18, 22, 16, 3);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 7px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('NO', w - 31, 26);
+      ctx.font = '600 4px Inter, sans-serif';
+      ctx.fillText('ARTIFICIAL', w - 31, 31);
+
+      // Yellow Sun & Red Ribbon Lay's Logo
+      ctx.fillStyle = '#FACC15';
+      ctx.beginPath();
+      ctx.arc(cx, 44, 17, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#DC2626';
+      rr(ctx, cx - 20, 38, 40, 13, 4);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 12px Inter, sans-serif';
+      ctx.fillText("Lay's", cx, 48);
+
+      // Golden ridged potato chips & green onion rings at bottom
+      const chipPositions = [[36, 86, 14, 9, -0.3], [58, 82, 16, 10, 0.2], [44, 98, 17, 10, 0.1], [66, 96, 14, 9, -0.2]];
+      chipPositions.forEach(([x, y, rx, ry, rot]) => {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.fillStyle = '#FEF08A';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#CA8A04';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.restore();
+      });
+    }
+
+    // 3. WHITE / GREY BACK-OF-PACK SNACK POUCH (Exact 2nd item in 25th Dec order)
+    function drawWhitePouch(ctx, w, h) {
+      const g = ctx.createLinearGradient(18, 10, w - 18, 10);
+      g.addColorStop(0, '#E5E7EB');
+      g.addColorStop(0.5, '#F9FAFB');
+      g.addColorStop(1, '#D1D5DB');
+      ctx.fillStyle = g;
+      rr(ctx, 20, 10, w - 40, h - 20, 8);
+      ctx.fill();
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      // Top red brand strip
+      ctx.fillStyle = '#B91C1C';
+      rr(ctx, 28, 22, w - 56, 12, 2);
+      ctx.fill();
+
+      // Nutrition facts table & barcode block
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(28, 38, w - 56, 34);
+      ctx.strokeStyle = '#9CA3AF';
+      ctx.lineWidth = 0.8;
+      ctx.strokeRect(28, 38, w - 56, 34);
+
+      ctx.fillStyle = '#4B5563';
+      for (let i = 0; i < 6; i++) {
+        ctx.fillRect(31, 42 + i * 4.8, w - 62, 1.8);
+      }
+
+      // Barcode bottom left
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(28, 77, 26, 18);
+      ctx.fillStyle = '#111827';
+      for (let b = 0; b < 11; b++) {
+        ctx.fillRect(30 + b * 2.1, 79, b % 2 === 0 ? 1.3 : 0.7, 13);
+      }
+    }
+
+    // 4. GREEN PRINGLES BIG STACK SOUR CREAM & ONION CAN
+    function drawPringles(ctx, w, h) {
+      const cx = w / 2;
+      const canW = 36;
+      const x = cx - canW / 2;
+
+      // Clear plastic lid
+      ctx.fillStyle = 'rgba(226, 232, 240, 0.9)';
+      rr(ctx, x - 1, 6, canW + 2, 7, 3);
+      ctx.fill();
+
+      // Dark green BIG STACK header
+      ctx.fillStyle = '#14532D';
+      ctx.fillRect(x, 12, canW, 22);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 7.5px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('BIG', cx, 21);
+      ctx.fillText('STACK', cx, 29);
+
+      // Vibrant Pringles Green Body
+      const g = ctx.createLinearGradient(x, 0, x + canW, 0);
+      g.addColorStop(0, '#15803D');
+      g.addColorStop(0.4, '#22C55E');
+      g.addColorStop(1, '#166534');
+      ctx.fillStyle = g;
+      ctx.fillRect(x, 34, canW, 76);
+
+      // Julius Pringles Mascot Head
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(cx, 54, 11, 0, Math.PI * 2);
+      ctx.fill();
+      // Mustache
+      ctx.fillStyle = '#1F2937';
+      ctx.beginPath();
+      ctx.ellipse(cx - 4, 58, 4.5, 2.2, -0.2, 0, Math.PI * 2);
+      ctx.ellipse(cx + 4, 58, 4.5, 2.2, 0.2, 0, Math.PI * 2);
+      ctx.fill();
+      // Red bowtie
+      ctx.fillStyle = '#DC2626';
+      ctx.beginPath();
+      ctx.moveTo(cx - 5, 64);
+      ctx.lineTo(cx + 5, 67);
+      ctx.lineTo(cx + 5, 64);
+      ctx.lineTo(cx - 5, 67);
+      ctx.closePath();
+      ctx.fill();
+
+      // PRINGLES Text
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 6.8px Inter, sans-serif';
+      ctx.fillText('PRINGLES', cx, 76);
+      ctx.fillStyle = '#FEF08A';
+      ctx.font = '700 4.2px Inter, sans-serif';
+      ctx.fillText('SOUR CREAM', cx, 83);
+      ctx.fillText('& ONION', cx, 88);
+
+      // Chips at bottom
+      ctx.fillStyle = '#FDE047';
+      ctx.beginPath();
+      ctx.ellipse(cx, 100, 12, 6, 0.15, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 5. RED KITKAT MINIS SHARE POUCH
+    function drawKitKat(ctx, w, h) {
+      const cx = w / 2;
+      const g = ctx.createLinearGradient(18, 10, w - 18, h - 10);
+      g.addColorStop(0, '#EF4444');
+      g.addColorStop(0.5, '#DC2626');
+      g.addColorStop(1, '#991B1B');
+      ctx.fillStyle = g;
+      rr(ctx, 20, 10, w - 40, h - 20, 8);
+      ctx.fill();
+
+      // Top seal strip
+      ctx.fillStyle = '#B91C1C';
+      ctx.fillRect(20, 10, w - 40, 8);
+
+      // Tilted White Oval KitKat Logo
+      ctx.save();
+      ctx.translate(cx, 44);
+      ctx.rotate(-0.18);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 23, 13, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#991B1B';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = '#DC2626';
+      ctx.font = '900 11px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('KitKat', 0, 4);
+      ctx.restore();
+
+      // MINIS badge
+      ctx.fillStyle = '#7F1D1D';
+      rr(ctx, cx - 16, 62, 32, 10, 3);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 6.5px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('MINIS', cx, 69.5);
+
+      // Chocolate wafer bars graphic at bottom
+      ctx.fillStyle = '#451A03';
+      rr(ctx, 28, 78, 26, 16, 2);
+      ctx.fill();
+      rr(ctx, 48, 82, 26, 16, 2);
+      ctx.fill();
+    }
+
+    // 6. CERAVE MOISTURIZING LOTION BOTTLE (236ml)
+    function drawCeraVe(ctx, w, h) {
+      const cx = w / 2;
+      // Pump nozzle
+      ctx.fillStyle = '#1D4ED8';
+      ctx.beginPath();
+      ctx.moveTo(cx - 5, 12);
+      ctx.lineTo(cx + 14, 12);
+      ctx.lineTo(cx + 16, 17);
+      ctx.lineTo(cx - 5, 17);
+      ctx.closePath();
+      ctx.fill();
+      // Pump neck
+      ctx.fillStyle = '#E2E8F0';
+      ctx.fillRect(cx - 4, 17, 8, 12);
+      ctx.fillStyle = '#CBD5E1';
+      rr(ctx, cx - 8, 26, 16, 7, 2);
+      ctx.fill();
+
+      // White Bottle Body
+      const bg = ctx.createLinearGradient(cx - 24, 0, cx + 24, 0);
+      bg.addColorStop(0, '#E2E8F0');
+      bg.addColorStop(0.3, '#FFFFFF');
+      bg.addColorStop(0.8, '#F8FAFC');
+      bg.addColorStop(1, '#CBD5E1');
+      ctx.fillStyle = bg;
+      rr(ctx, cx - 24, 33, 48, 92, 10);
+      ctx.fill();
+
+      // CeraVe Blue Top Band
+      ctx.fillStyle = '#1E40AF';
+      ctx.fillRect(cx - 24, 48, 48, 20);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 11px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('CeraVe', cx, 62);
+
+      // Moisturising Lotion Text
+      ctx.fillStyle = '#1E3A8A';
+      ctx.font = '700 6.5px Inter, sans-serif';
+      ctx.fillText('Moisturising', cx, 78);
+      ctx.fillText('Lotion', cx, 86);
+
+      // Bottom teal accent bar
+      ctx.fillStyle = '#0284C7';
+      ctx.fillRect(cx - 24, 114, 48, 6);
+
+      // Dermatologist Seal Badge (top right)
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(cx + 25, 42, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#1D4ED8';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = '#1D4ED8';
+      ctx.fillRect(cx + 23.5, 37, 3, 10);
+      ctx.fillRect(cx + 20, 40.5, 10, 3);
+    }
+
+    // 7. CADBURY BOURNVILLE CRANBERRY 50% DARK CHOCOLATE BAR
+    function drawBournville(ctx, w, h) {
+      const cx = w / 2;
+      // Dark chocolate wrapper box
+      ctx.fillStyle = '#230C10';
+      rr(ctx, cx - 24, 10, 48, 112, 3);
+      ctx.fill();
+
+      // Burgundy/Magenta top banner
+      ctx.fillStyle = '#9D174D';
+      ctx.beginPath();
+      ctx.moveTo(cx - 24, 24);
+      ctx.lineTo(cx + 24, 14);
+      ctx.lineTo(cx + 24, 62);
+      ctx.lineTo(cx - 24, 72);
+      ctx.closePath();
+      ctx.fill();
+
+      // Gold Cadbury & Bournville Text
+      ctx.fillStyle = '#FDE68A';
+      ctx.font = 'italic 700 6.5px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Cadbury', cx, 24);
+      ctx.font = '800 8.5px Inter, sans-serif';
+      ctx.fillText('Bournville', cx, 33);
+      ctx.fillStyle = '#FBCFE8';
+      ctx.font = '700 5px Inter, sans-serif';
+      ctx.fillText('CRANBERRY', cx, 40);
+
+      // Large "50% DARK"
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 14px Inter, sans-serif';
+      ctx.fillText('50%', cx, 55);
+      ctx.font = '800 6px Inter, sans-serif';
+      ctx.fillText('DARK', cx, 62);
+
+      // Exposed dark chocolate squares + cranberries at bottom
+      ctx.fillStyle = '#4A1D1F';
+      rr(ctx, cx - 14, 74, 28, 38, 2);
+      ctx.fill();
+      ctx.strokeStyle = '#7F1D1D';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(cx - 11, 77, 10, 14);
+      ctx.strokeRect(cx + 1, 77, 10, 14);
+
+      // Foreground chocolate piece
+      ctx.fillStyle = '#5C2427';
+      rr(ctx, cx - 28, 96, 22, 24, 2);
+      ctx.fill();
+      // Cranberries
+      ctx.fillStyle = '#BE123C';
+      ctx.beginPath();
+      ctx.arc(cx + 12, 112, 5, 0, Math.PI * 2);
+      ctx.arc(cx + 4, 116, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 8. MILKY MIST GREEK YOGURT CUP
+    function drawYogurt(ctx, w, h) {
+      const cx = w / 2;
+      // Cup body
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.moveTo(cx - 22, 28);
+      ctx.lineTo(cx + 22, 28);
+      ctx.lineTo(cx + 17, 104);
+      ctx.lineTo(cx - 17, 104);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#93C5FD';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Blue Foil Lid
+      ctx.fillStyle = '#1D4ED8';
+      rr(ctx, cx - 25, 22, 50, 7, 3);
+      ctx.fill();
+
+      // Blue label band
+      ctx.fillStyle = '#2563EB';
+      ctx.fillRect(cx - 20, 44, 40, 26);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 7.5px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Milky Mist', cx, 56);
+      ctx.font = '700 6px Inter, sans-serif';
+      ctx.fillStyle = '#DBEAFE';
+      ctx.fillText('GREEK YOGURT', cx, 65);
+    }
+
+    // 9. CAMPA COLA ZERO SUGAR SILVER & RED CAN
+    function drawCampaCan(ctx, w, h) {
+      const cx = w / 2;
+      const canW = 42;
+      const x = cx - canW / 2;
+
+      const sil = ctx.createLinearGradient(x, 0, x + canW, 0);
+      sil.addColorStop(0, '#CBD5E1');
+      sil.addColorStop(0.35, '#F8FAFC');
+      sil.addColorStop(0.75, '#94A3B8');
+      sil.addColorStop(1, '#E2E8F0');
+      ctx.fillStyle = sil;
+      rr(ctx, x, 10, canW, 104, 7);
+      ctx.fill();
+
+      // Top & bottom rims
+      ctx.fillStyle = '#94A3B8';
+      ctx.beginPath();
+      ctx.ellipse(cx, 11, canW / 2 - 2, 3.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#374151';
+      ctx.font = '800 4.5px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('CELEBRATING', cx, 24);
+      ctx.fillStyle = '#7E0C6E';
+      ctx.font = '900 5.5px Inter, sans-serif';
+      ctx.fillText('50+ YEARS', cx, 30);
+
+      // Diagonal Crimson CAMPA Sash
+      ctx.save();
+      ctx.translate(cx, 62);
+      ctx.rotate(-0.48);
+      ctx.fillStyle = '#C8102E';
+      ctx.fillRect(-24, -11, 48, 22);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'italic 900 11px Inter, sans-serif';
+      ctx.fillText('CAMPA', 0, 4);
+      ctx.restore();
+
+      ctx.fillStyle = '#7E0C6E';
+      ctx.font = '800 5.5px Inter, sans-serif';
+      ctx.fillText('COLA', cx, 88);
+      ctx.fillStyle = '#111827';
+      ctx.font = '900 8px Inter, sans-serif';
+      ctx.fillText('ZERO', cx, 97);
+      ctx.fillStyle = '#4B5563';
+      ctx.font = '700 4px Inter, sans-serif';
+      ctx.fillText('SUGAR', cx, 103);
+    }
+
+    // 10. LAY'S MAGIC MASALA (BLUE PACK)
+    function drawLaysBlue(ctx, w, h) {
+      const cx = w / 2;
+      const g = ctx.createLinearGradient(16, 10, w - 16, h - 10);
+      g.addColorStop(0, '#2563EB');
+      g.addColorStop(0.5, '#1D4ED8');
+      g.addColorStop(1, '#1E3A8A');
+      ctx.fillStyle = g;
+      rr(ctx, 18, 10, w - 36, h - 20, 10);
+      ctx.fill();
+
+      ctx.fillStyle = '#FACC15';
+      ctx.beginPath();
+      ctx.arc(cx, 44, 17, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#DC2626';
+      rr(ctx, cx - 20, 38, 40, 13, 4);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 12px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText("Lay's", cx, 48);
+
+      ctx.fillStyle = '#FDE047';
+      ctx.beginPath();
+      ctx.ellipse(cx - 8, 88, 14, 8, -0.2, 0, Math.PI * 2);
+      ctx.ellipse(cx + 10, 92, 14, 8, 0.25, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 11. VASELINE WINTER SELF CARE MINI BOTTLE
+    function drawVaseline(ctx, w, h) {
+      const cx = w / 2;
+      ctx.fillStyle = '#1E3A8A';
+      rr(ctx, cx - 7, 4, 14, 8, 2);
+      ctx.fill();
+      ctx.fillStyle = '#FDE68A';
+      rr(ctx, cx - 13, 12, 26, 46, 6);
+      ctx.fill();
+      ctx.fillStyle = '#1E40AF';
+      rr(ctx, cx - 9, 22, 18, 18, 3);
+      ctx.fill();
+    }
+
+    // 12. GOLDEN CHIPS IN DARK BOWL (Winter Staycation Left)
+    function drawChipsBowl(ctx, w, h) {
+      const cx = w / 2;
+      const chips = [[cx - 18, 26, 15, 8, -0.3], [cx, 22, 16, 9, 0.15], [cx + 18, 27, 15, 8, 0.35], [cx - 8, 32, 17, 9, 0.05], [cx + 10, 33, 16, 8, -0.2]];
+      chips.forEach(([x, y, rx, ry, rot]) => {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.fillStyle = '#FACC15';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#EAB308';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // Dark ceramic bowl
+      ctx.fillStyle = '#1F2937';
+      ctx.beginPath();
+      ctx.moveTo(12, 34);
+      ctx.bezierCurveTo(12, 68, w - 12, 68, w - 12, 34);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#374151';
+      ctx.beginPath();
+      ctx.ellipse(cx, 34, w / 2 - 12, 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 13. RED CARTON OF FRENCH FRIES (Winter Staycation Right)
+    function drawFriesBox(ctx, w, h) {
+      const cx = w / 2;
+      const sticks = [[-16, -0.22], [-8, -0.1], [0, 0], [8, 0.12], [16, 0.24]];
+      sticks.forEach(([dx, rot]) => {
+        ctx.save();
+        ctx.translate(cx + dx, 36);
+        ctx.rotate(rot);
+        ctx.fillStyle = '#FACC15';
+        rr(ctx, -3.5, -26, 7, 36, 2);
+        ctx.fill();
+        ctx.restore();
+      });
+      // Red fry carton
+      ctx.fillStyle = '#EF4444';
+      ctx.beginPath();
+      ctx.moveTo(20, 38);
+      ctx.quadraticCurveTo(cx, 48, w - 20, 38);
+      ctx.lineTo(w - 25, 84);
+      ctx.quadraticCurveTo(cx, 88, 25, 84);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // 14. CATEGORY CARDS (Tea Time, Binge & Chill, Cook Together, Boredom Busters, Relax & Recharge, Cozy Living)
+    function drawCatTea(ctx, w, h) {
+      // Red Label Box
+      ctx.fillStyle = '#DC2626';
+      rr(ctx, 14, 10, 42, 64, 3);
+      ctx.fill();
+      ctx.fillStyle = '#FEF08A';
+      rr(ctx, 18, 16, 34, 14, 2);
+      ctx.fill();
+      ctx.fillStyle = '#B91C1C';
+      ctx.font = '900 6.5px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Red Label', 35, 25);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 5px Inter, sans-serif';
+      ctx.fillText('MASALA CHAI', 35, 42);
+
+      // Parle Rusk Pack
+      ctx.fillStyle = '#991B1B';
+      rr(ctx, 50, 24, 52, 50, 3);
+      ctx.fill();
+      ctx.fillStyle = '#FACC15';
+      rr(ctx, 55, 29, 24, 11, 2);
+      ctx.fill();
+      ctx.fillStyle = '#7F1D1D';
+      ctx.font = '900 7px Inter, sans-serif';
+      ctx.fillText('Rusk', 67, 37);
+      ctx.fillStyle = '#D97706';
+      rr(ctx, 78, 44, 18, 22, 2);
+      ctx.fill();
+    }
+
+    function drawCatBinge(ctx, w, h) {
+      // Blue Lay's
+      ctx.fillStyle = '#1D4ED8';
+      rr(ctx, 16, 10, 46, 64, 5);
+      ctx.fill();
+      ctx.fillStyle = '#FACC15';
+      ctx.beginPath();
+      ctx.arc(39, 30, 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#DC2626';
+      rr(ctx, 26, 25, 26, 10, 3);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 7.5px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText("Lay's", 39, 33);
+
+      // Campa Can
+      ctx.fillStyle = '#E2E8F0';
+      rr(ctx, 64, 16, 30, 58, 4);
+      ctx.fill();
+      ctx.fillStyle = '#DC2626';
+      ctx.fillRect(64, 40, 30, 12);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 6px Inter, sans-serif';
+      ctx.fillText('CAMPA', 79, 48);
+    }
+
+    function drawCatCook(ctx, w, h) {
+      // Air Fryer
+      ctx.fillStyle = '#1F2937';
+      rr(ctx, 14, 12, 38, 56, 8);
+      ctx.fill();
+      ctx.fillStyle = '#1E3A8A';
+      rr(ctx, 20, 34, 26, 14, 2);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 6px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('No.1', 33, 43);
+
+      // Non-stick Pan
+      ctx.fillStyle = '#CBD5E1';
+      ctx.beginPath();
+      ctx.arc(78, 34, 19, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#F8FAFC';
+      ctx.beginPath();
+      ctx.arc(78, 34, 14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#92400E';
+      ctx.fillRect(76, 8, 4, 10);
+
+      // Steel Pot
+      ctx.fillStyle = '#E2E8F0';
+      ctx.beginPath();
+      ctx.ellipse(56, 66, 24, 8, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawCatBoredom(ctx, w, h) {
+      // Ludo Box
+      ctx.fillStyle = '#3B82F6';
+      rr(ctx, 10, 14, 56, 46, 3);
+      ctx.fill();
+      ctx.fillStyle = '#EF4444';
+      rr(ctx, 18, 20, 30, 16, 4);
+      ctx.fill();
+      ctx.fillStyle = '#FEF08A';
+      ctx.font = '900 8.5px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Ludo', 33, 31);
+
+      // Poker Set
+      ctx.fillStyle = '#1F2937';
+      rr(ctx, 46, 42, 56, 30, 3);
+      ctx.fill();
+      ['#EF4444', '#2563EB', '#10B981'].forEach((col, i) => {
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.arc(58 + i * 15, 57, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function drawCatRelax(ctx, w, h) {
+      // Amish Book
+      ctx.fillStyle = '#7C2D12';
+      rr(ctx, 48, 10, 46, 62, 2);
+      ctx.fill();
+      ctx.fillStyle = '#D97706';
+      ctx.fillRect(52, 14, 38, 38);
+      ctx.fillStyle = '#FDE68A';
+      ctx.font = '800 7.5px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('AMISH', 71, 66);
+
+      // O3+ Cream Jar
+      ctx.fillStyle = '#F8FAFC';
+      rr(ctx, 16, 34, 40, 38, 4);
+      ctx.fill();
+      ctx.fillStyle = '#E2E8F0';
+      ctx.fillRect(16, 34, 40, 8);
+      ctx.fillStyle = '#0284C7';
+      ctx.beginPath();
+      ctx.arc(36, 56, 8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 5.5px Inter, sans-serif';
+      ctx.fillText('O3+', 36, 58);
+    }
+
+    function drawCatCozy(ctx, w, h) {
+      // Wooden Bed Headboard
+      ctx.fillStyle = '#B45309';
+      rr(ctx, 20, 14, 72, 26, 4);
+      ctx.fill();
+      // White Pillows
+      ctx.fillStyle = '#F3F4F6';
+      rr(ctx, 26, 24, 27, 14, 4);
+      ctx.fill();
+      rr(ctx, 59, 24, 27, 14, 4);
+      ctx.fill();
+      // Checkered Blanket
+      ctx.fillStyle = '#475569';
+      rr(ctx, 14, 36, 84, 36, 5);
+      ctx.fill();
+      ctx.fillStyle = '#CBD5E1';
+      [22, 49, 76].forEach(x => ctx.fillRect(x, 40, 14, 12));
+      ctx.fillStyle = '#94A3B8';
+      [35, 62].forEach(x => ctx.fillRect(x, 55, 14, 12));
+    }
+
+    // Build all photorealistic product PNGs and inject into DOM <img> elements
+    function hydrateProductImages() {
+      ASSET_CACHE.redbull = makeCanvas(90, 150, drawRedBull);
+      ASSET_CACHE.lays_green = makeCanvas(100, 120, drawLaysGreen);
+      ASSET_CACHE.white_pouch = makeCanvas(100, 120, drawWhitePouch);
+      ASSET_CACHE.pringles = makeCanvas(100, 120, drawPringles);
+      ASSET_CACHE.kitkat = makeCanvas(100, 120, drawKitKat);
+      ASSET_CACHE.cerave = makeCanvas(110, 140, drawCeraVe);
+      ASSET_CACHE.bournville = makeCanvas(110, 140, drawBournville);
+      ASSET_CACHE.yogurt = makeCanvas(100, 130, drawYogurt);
+      ASSET_CACHE.campa_can = makeCanvas(90, 125, drawCampaCan);
+      ASSET_CACHE.lays_blue = makeCanvas(100, 120, drawLaysBlue);
+      ASSET_CACHE.vaseline = makeCanvas(48, 64, drawVaseline);
+      ASSET_CACHE.chips_bowl = makeCanvas(100, 76, drawChipsBowl);
+      ASSET_CACHE.fries_box = makeCanvas(90, 96, drawFriesBox);
+      ASSET_CACHE.cat_tea = makeCanvas(112, 78, drawCatTea);
+      ASSET_CACHE.cat_binge = makeCanvas(112, 78, drawCatBinge);
+      ASSET_CACHE.cat_cook = makeCanvas(112, 78, drawCatCook);
+      ASSET_CACHE.cat_boredom = makeCanvas(112, 78, drawCatBoredom);
+      ASSET_CACHE.cat_relax = makeCanvas(112, 78, drawCatRelax);
+      ASSET_CACHE.cat_cozy = makeCanvas(112, 78, drawCatCozy);
+
+      document.querySelectorAll('img[data-asset]').forEach(img => {
+        const key = img.getAttribute('data-asset');
+        if (ASSET_CACHE[key]) {
+          img.src = ASSET_CACHE[key];
+        }
+      });
+    }
+
+    hydrateProductImages();
+  </script>
+</body>
+</html>

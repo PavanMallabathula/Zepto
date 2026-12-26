@@ -136,6 +136,15 @@
 </head>
 <body>
 
+  <!-- Offscreen File Input (Kept outside hidden modals so iOS Safari always opens it) -->
+  <input
+    type="file"
+    id="custom-photo-input"
+    accept="image/*"
+    style="position:fixed;top:-9999px;left:-9999px;opacity:0;width:1px;height:1px;"
+    onchange="handleCustomPhotoUpload(event)"
+  />
+
   <div id="app-shell">
 
     <!-- ========================================================= -->
@@ -207,142 +216,165 @@
       <!-- Scrollable Main Home Content -->
       <div class="flex-1 overflow-y-auto no-scrollbar pb-44">
         
-        <!-- Hero Promotional Banner: CAMPA ZERO SUGAR + WINTER STAYCATION -->
-        <div class="px-4 pt-1 pb-2 relative">
-          <div class="flex items-start justify-between">
-            <!-- Left Copy -->
-            <div class="pt-1 z-10 max-w-[65%]">
-              <!-- CAMPA Tilted Red Brush Logo -->
-              <div class="inline-block bg-[#D91A2A] text-white font-black italic text-[15px] px-2.5 py-0.5 rounded-md transform -rotate-3 shadow-sm tracking-tight mb-2">
-                CAMPA<sup class="text-[8px] not-italic ml-0.5">TM</sup>
+        <!-- Hero Promotional Banner: CAMPA ZERO SUGAR + WINTER STAYCATION (Tap anywhere to replace as one whole image) -->
+        <div id="hero-banner-slot" onclick="triggerPhotoSwap('hero_banner')" class="px-4 pt-1 pb-2 relative cursor-pointer">
+          <div id="hero-default-content">
+            <div class="flex items-start justify-between">
+              <!-- Left Copy -->
+              <div class="pt-1 z-10 max-w-[65%]">
+                <!-- CAMPA Tilted Red Brush Logo -->
+                <div class="inline-block bg-[#D91A2A] text-white font-black italic text-[15px] px-2.5 py-0.5 rounded-md transform -rotate-3 shadow-sm tracking-tight mb-2">
+                  CAMPA<sup class="text-[8px] not-italic ml-0.5">TM</sup>
+                </div>
+                <h2 class="text-[24px] font-black text-[#7E0C6E] leading-[1.08] tracking-tight">
+                  ZERO SUGAR.<br/>
+                  <span class="inline-flex items-center gap-1.5">
+                    FULL FIZZ.
+                    <span class="w-5 h-5 rounded-full bg-[#7E0C6E] text-white inline-flex items-center justify-center text-[12px] font-bold">›</span>
+                  </span>
+                </h2>
               </div>
-              <h2 class="text-[24px] font-black text-[#7E0C6E] leading-[1.08] tracking-tight">
-                ZERO SUGAR.<br/>
-                <span class="inline-flex items-center gap-1.5">
-                  FULL FIZZ.
-                  <span class="w-5 h-5 rounded-full bg-[#7E0C6E] text-white inline-flex items-center justify-center text-[12px] font-bold">›</span>
-                </span>
-              </h2>
-            </div>
 
-            <!-- Right Can Illustration (Silver/Red Campa Cola Zero) -->
-            <div class="relative w-24 h-28 flex items-center justify-center shrink-0">
-              <img data-asset="campa_can" alt="Campa Cola Zero" class="w-full h-full object-contain drop-shadow-md" />
-            </div>
-          </div>
-
-          <!-- WINTER STAYCATION Centerpiece with Chips Bowl (Left) & Fries (Right) -->
-          <div class="relative flex items-center justify-between -mt-2 pt-1">
-            <!-- Left Bowl of Potato Chips -->
-            <div class="w-20 h-16 shrink-0 -ml-2">
-              <img data-asset="chips_bowl" alt="Chips Bowl" class="w-full h-full object-contain drop-shadow" />
-            </div>
-
-            <!-- Center Title -->
-            <div class="text-center px-1 z-10">
-              <div class="winter-title text-[25px] font-black leading-[0.98] uppercase">
-                WINTER<br/>STAYCATION
+              <!-- Right Can Illustration (Silver/Red Campa Cola Zero) -->
+              <div class="relative w-24 h-28 flex items-center justify-center shrink-0">
+                <img data-asset="campa_can" alt="Campa Cola Zero" class="w-full h-full object-contain drop-shadow-md" />
               </div>
             </div>
 
-            <!-- Right Red Carton of French Fries -->
-            <div class="w-20 h-20 shrink-0 -mr-2">
-              <img data-asset="fries_box" alt="French Fries" class="w-full h-full object-contain drop-shadow" />
+            <!-- WINTER STAYCATION Centerpiece with Chips Bowl (Left) & Fries (Right) -->
+            <div class="relative flex items-center justify-between -mt-2 pt-1">
+              <!-- Left Bowl of Potato Chips -->
+              <div class="w-20 h-16 shrink-0 -ml-2">
+                <img data-asset="chips_bowl" alt="Chips Bowl" class="w-full h-full object-contain drop-shadow" />
+              </div>
+
+              <!-- Center Title -->
+              <div class="text-center px-1 z-10">
+                <div class="winter-title text-[25px] font-black leading-[0.98] uppercase">
+                  WINTER<br/>STAYCATION
+                </div>
+              </div>
+
+              <!-- Right Red Carton of French Fries -->
+              <div class="w-20 h-20 shrink-0 -mr-2">
+                <img data-asset="fries_box" alt="French Fries" class="w-full h-full object-contain drop-shadow" />
+              </div>
+            </div>
+
+            <!-- Powered By CAMPA | Co-Powered By PEPSI -->
+            <div class="flex items-center justify-center gap-2 mt-1 mb-2 text-[11px] font-semibold text-[#1E3A8A]">
+              <span>Powered By</span>
+              <span class="bg-white px-2 py-0.5 rounded shadow-xs inline-flex items-center">
+                <span class="bg-[#D91A2A] text-white font-black italic text-[9px] px-1.5 rounded-xs transform -rotate-3">CAMPA</span>
+              </span>
+              <span>Co - Powered By</span>
+              <span class="bg-white px-2 py-0.5 rounded shadow-xs inline-flex items-center">
+                <span class="w-4 h-4 rounded-full bg-gradient-to-b from-red-600 via-white to-blue-800 inline-flex items-center justify-center text-[5px] font-black text-blue-950 border border-gray-200">PEPSI</span>
+              </span>
             </div>
           </div>
 
-          <!-- Powered By CAMPA | Co-Powered By PEPSI -->
-          <div class="flex items-center justify-center gap-2 mt-1 mb-2 text-[11px] font-semibold text-[#1E3A8A]">
-            <span>Powered By</span>
-            <span class="bg-white px-2 py-0.5 rounded shadow-xs inline-flex items-center">
-              <span class="bg-[#D91A2A] text-white font-black italic text-[9px] px-1.5 rounded-xs transform -rotate-3">CAMPA</span>
-            </span>
-            <span>Co - Powered By</span>
-            <span class="bg-white px-2 py-0.5 rounded shadow-xs inline-flex items-center">
-              <span class="w-4 h-4 rounded-full bg-gradient-to-b from-red-600 via-white to-blue-800 inline-flex items-center justify-center text-[5px] font-black text-blue-950 border border-gray-200">PEPSI</span>
-            </span>
-          </div>
+          <!-- Uploaded Whole Hero Image (Replaces default content cleanly when uploaded) -->
+          <img id="hero-custom-img" alt="Winter Staycation Banner" class="hidden w-full h-auto rounded-2xl block" />
         </div>
 
-        <!-- 2x3 Category Cards Grid -->
+        <!-- 2x3 Category Cards Grid (Tap any box individually to replace with its own image) -->
         <div class="px-3.5 grid grid-cols-3 gap-2.5">
           
           <!-- Card 1: Tea Time Tales -->
-          <div onclick="showToast('Opening Tea Time Tales')" class="tap-scale bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between border border-white">
-            <div class="pt-2 px-1.5 text-center">
-              <div class="text-[11.5px] font-bold text-[#2554B0] leading-tight">Tea Time Tales</div>
+          <div data-box-slot="cat_tea" onclick="triggerPhotoSwap('cat_tea')" class="tap-scale bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between border border-white cursor-pointer">
+            <div class="box-default-content flex flex-col justify-between flex-1 w-full">
+              <div class="pt-2 px-1.5 text-center">
+                <div class="text-[11.5px] font-bold text-[#2554B0] leading-tight">Tea Time Tales</div>
+              </div>
+              <div class="h-20 flex items-end justify-center px-1.5 pt-1">
+                <img data-asset="cat_tea" alt="Tea Time Tales" class="w-full h-full object-contain" />
+              </div>
+              <div class="bg-[#466EC9] text-white text-center text-[10.5px] font-bold py-1">
+                Up to 55% off
+              </div>
             </div>
-            <div class="h-20 flex items-end justify-center px-1.5 pt-1">
-              <img data-asset="cat_tea" alt="Tea Time Tales" class="w-full h-full object-contain" />
-            </div>
-            <div class="bg-[#466EC9] text-white text-center text-[10.5px] font-bold py-1">
-              Up to 55% off
-            </div>
+            <img class="box-custom-img hidden w-full h-[134px] object-cover block" alt="Tea Time Tales" />
           </div>
 
           <!-- Card 2: Binge & Chill -->
-          <div onclick="showToast('Opening Binge & Chill')" class="tap-scale bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between border border-white">
-            <div class="pt-2 px-1.5 text-center">
-              <div class="text-[11.5px] font-bold text-[#2554B0] leading-tight">Binge &amp; Chill</div>
+          <div data-box-slot="cat_binge" onclick="triggerPhotoSwap('cat_binge')" class="tap-scale bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between border border-white cursor-pointer">
+            <div class="box-default-content flex flex-col justify-between flex-1 w-full">
+              <div class="pt-2 px-1.5 text-center">
+                <div class="text-[11.5px] font-bold text-[#2554B0] leading-tight">Binge &amp; Chill</div>
+              </div>
+              <div class="h-20 flex items-end justify-center px-1.5 pt-1">
+                <img data-asset="cat_binge" alt="Binge & Chill" class="w-full h-full object-contain" />
+              </div>
+              <div class="bg-[#466EC9] text-white text-center text-[10.5px] font-bold py-1">
+                Starting at ₹15
+              </div>
             </div>
-            <div class="h-20 flex items-end justify-center px-1.5 pt-1">
-              <img data-asset="cat_binge" alt="Binge & Chill" class="w-full h-full object-contain" />
-            </div>
-            <div class="bg-[#466EC9] text-white text-center text-[10.5px] font-bold py-1">
-              Starting at ₹15
-            </div>
+            <img class="box-custom-img hidden w-full h-[134px] object-cover block" alt="Binge & Chill" />
           </div>
 
           <!-- Card 3: Cook Together -->
-          <div onclick="showToast('Opening Cook Together')" class="tap-scale bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between border border-white">
-            <div class="pt-2 px-1.5 text-center">
-              <div class="text-[11.5px] font-bold text-[#2554B0] leading-tight">Cook Together</div>
+          <div data-box-slot="cat_cook" onclick="triggerPhotoSwap('cat_cook')" class="tap-scale bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between border border-white cursor-pointer">
+            <div class="box-default-content flex flex-col justify-between flex-1 w-full">
+              <div class="pt-2 px-1.5 text-center">
+                <div class="text-[11.5px] font-bold text-[#2554B0] leading-tight">Cook Together</div>
+              </div>
+              <div class="h-20 flex items-end justify-center px-1.5 pt-1">
+                <img data-asset="cat_cook" alt="Cook Together" class="w-full h-full object-contain" />
+              </div>
+              <div class="bg-[#466EC9] text-white text-center text-[10.5px] font-bold py-1">
+                Up to 60% off
+              </div>
             </div>
-            <div class="h-20 flex items-end justify-center px-1.5 pt-1">
-              <img data-asset="cat_cook" alt="Cook Together" class="w-full h-full object-contain" />
-            </div>
-            <div class="bg-[#466EC9] text-white text-center text-[10.5px] font-bold py-1">
-              Up to 60% off
-            </div>
+            <img class="box-custom-img hidden w-full h-[134px] object-cover block" alt="Cook Together" />
           </div>
 
           <!-- Card 4: Boredom Busters -->
-          <div onclick="showToast('Opening Boredom Busters')" class="tap-scale bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between border border-white">
-            <div class="pt-2 px-1.5 text-center">
-              <div class="text-[11.5px] font-bold text-[#2554B0] leading-tight">Boredom Busters</div>
+          <div data-box-slot="cat_boredom" onclick="triggerPhotoSwap('cat_boredom')" class="tap-scale bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between border border-white cursor-pointer">
+            <div class="box-default-content flex flex-col justify-between flex-1 w-full">
+              <div class="pt-2 px-1.5 text-center">
+                <div class="text-[11.5px] font-bold text-[#2554B0] leading-tight">Boredom Busters</div>
+              </div>
+              <div class="h-20 flex items-end justify-center px-1.5 pt-1">
+                <img data-asset="cat_boredom" alt="Boredom Busters" class="w-full h-full object-contain" />
+              </div>
+              <div class="bg-[#466EC9] text-white text-center text-[10.5px] font-bold py-1">
+                Up to 75% off
+              </div>
             </div>
-            <div class="h-20 flex items-end justify-center px-1.5 pt-1">
-              <img data-asset="cat_boredom" alt="Boredom Busters" class="w-full h-full object-contain" />
-            </div>
-            <div class="bg-[#466EC9] text-white text-center text-[10.5px] font-bold py-1">
-              Up to 75% off
-            </div>
+            <img class="box-custom-img hidden w-full h-[134px] object-cover block" alt="Boredom Busters" />
           </div>
 
           <!-- Card 5: Relax & Recharge -->
-          <div onclick="showToast('Opening Relax & Recharge')" class="tap-scale bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between border border-white">
-            <div class="pt-2 px-1.5 text-center">
-              <div class="text-[11.5px] font-bold text-[#2554B0] leading-tight">Relax &amp; Recharge</div>
+          <div data-box-slot="cat_relax" onclick="triggerPhotoSwap('cat_relax')" class="tap-scale bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between border border-white cursor-pointer">
+            <div class="box-default-content flex flex-col justify-between flex-1 w-full">
+              <div class="pt-2 px-1.5 text-center">
+                <div class="text-[11.5px] font-bold text-[#2554B0] leading-tight">Relax &amp; Recharge</div>
+              </div>
+              <div class="h-20 flex items-end justify-center px-1.5 pt-1">
+                <img data-asset="cat_relax" alt="Relax & Recharge" class="w-full h-full object-contain" />
+              </div>
+              <div class="bg-[#466EC9] text-white text-center text-[10.5px] font-bold py-1">
+                Up to 60% off
+              </div>
             </div>
-            <div class="h-20 flex items-end justify-center px-1.5 pt-1">
-              <img data-asset="cat_relax" alt="Relax & Recharge" class="w-full h-full object-contain" />
-            </div>
-            <div class="bg-[#466EC9] text-white text-center text-[10.5px] font-bold py-1">
-              Up to 60% off
-            </div>
+            <img class="box-custom-img hidden w-full h-[134px] object-cover block" alt="Relax & Recharge" />
           </div>
 
           <!-- Card 6: Cozy Living -->
-          <div onclick="showToast('Opening Cozy Living')" class="tap-scale bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between border border-white">
-            <div class="pt-2 px-1.5 text-center">
-              <div class="text-[11.5px] font-bold text-[#2554B0] leading-tight">Cozy Living</div>
+          <div data-box-slot="cat_cozy" onclick="triggerPhotoSwap('cat_cozy')" class="tap-scale bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between border border-white cursor-pointer">
+            <div class="box-default-content flex flex-col justify-between flex-1 w-full">
+              <div class="pt-2 px-1.5 text-center">
+                <div class="text-[11.5px] font-bold text-[#2554B0] leading-tight">Cozy Living</div>
+              </div>
+              <div class="h-20 flex items-end justify-center px-1.5 pt-1">
+                <img data-asset="cat_cozy" alt="Cozy Living" class="w-full h-full object-contain" />
+              </div>
+              <div class="bg-[#466EC9] text-white text-center text-[10.5px] font-bold py-1">
+                Up to 70% off
+              </div>
             </div>
-            <div class="h-20 flex items-end justify-center px-1.5 pt-1">
-              <img data-asset="cat_cozy" alt="Cozy Living" class="w-full h-full object-contain" />
-            </div>
-            <div class="bg-[#466EC9] text-white text-center text-[10.5px] font-bold py-1">
-              Up to 70% off
-            </div>
+            <img class="box-custom-img hidden w-full h-[134px] object-cover block" alt="Cozy Living" />
           </div>
 
         </div>
@@ -354,8 +386,8 @@
         <!-- Floating Card 1: Rate your order -->
         <div id="rate-order-banner" class="bg-white rounded-2xl shadow-lg border border-gray-100 flex items-center justify-between pl-3 pr-2 py-2.5">
           <div class="flex items-center gap-2.5">
-            <!-- Mini Red Bull Thumbnail -->
-            <div class="w-9 h-9 rounded-full bg-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0 p-1 overflow-hidden">
+            <!-- Mini Red Bull Thumbnail (Tap to swap Red Bull photo) -->
+            <div onclick="triggerPhotoSwap('redbull')" class="w-9 h-9 rounded-full bg-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0 p-1 overflow-hidden cursor-pointer">
               <img data-asset="redbull" alt="Red Bull" class="w-full h-full object-contain" />
             </div>
             <span class="text-[14px] font-bold text-gray-900">Rate your order</span>
@@ -635,7 +667,7 @@
       <div class="flex-1 overflow-y-auto no-scrollbar px-3.5 pt-3.5 pb-28 space-y-3.5">
         
         <!-- ======================================================= -->
-        <!-- LATEST ORDER CARD (CUSTOM): RED BULL ₹293 @ 4:30 AM     -->
+        <!-- LATEST ORDER CARD (CUSTOM): RED BULL ₹283 @ 4:30 AM     -->
         <!-- ======================================================= -->
         <article onclick="openOrderDetail('redbull')" class="tap-scale bg-white rounded-2xl shadow-2xs border border-gray-100 overflow-hidden cursor-pointer">
           <div class="p-4 pb-3.5">
@@ -655,7 +687,7 @@
 
               <!-- Price + 3-Dots Button -->
               <div class="flex items-center gap-2">
-                <span class="text-[16px] font-extrabold text-gray-950">₹293</span>
+                <span class="text-[16px] font-extrabold text-gray-950">₹283</span>
                 <button onclick="event.stopPropagation(); openOrderDetail('redbull')" class="w-7 h-7 rounded-full border border-gray-200 flex items-center justify-center text-gray-600">
                   <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
                     <circle cx="12" cy="6" r="1.8"/>
@@ -666,9 +698,9 @@
               </div>
             </div>
 
-            <!-- Single Item Thumbnail: Red Bull Energy Drink Can (Matches uploaded Red Bull reference) -->
+            <!-- Single Item Thumbnail: Red Bull Energy Drink Can (Tap to upload photo) -->
             <div class="mt-3.5 flex items-center gap-2.5">
-              <div class="w-14 h-14 rounded-xl border border-gray-200 bg-white p-1 flex items-center justify-center shadow-2xs overflow-hidden">
+              <div onclick="event.stopPropagation(); triggerPhotoSwap('redbull')" class="w-14 h-14 rounded-xl border border-gray-200 bg-white p-1 flex items-center justify-center shadow-2xs overflow-hidden cursor-pointer">
                 <img data-asset="redbull" alt="Red Bull Energy Drink" class="w-full h-full object-contain" />
               </div>
             </div>
@@ -679,7 +711,7 @@
             <button onclick="event.stopPropagation(); showToast('Rating Red Bull order')" class="py-3 text-[13.5px] font-bold text-gray-900 hover:bg-gray-50 transition">
               Rate Order
             </button>
-            <button onclick="event.stopPropagation(); showToast('Added Red Bull Energy Drink (₹293) to cart!')" class="py-3 text-[13.5px] font-bold text-[#FF3269] hover:bg-pink-50/50 transition">
+            <button onclick="event.stopPropagation(); showToast('Added Red Bull Energy Drink (₹283) to cart!')" class="py-3 text-[13.5px] font-bold text-[#FF3269] hover:bg-pink-50/50 transition">
               Order Again
             </button>
           </div>
@@ -716,25 +748,25 @@
               </div>
             </div>
 
-            <!-- 4 Item Thumbnails matching your edited sample image -->
+            <!-- 4 Item Thumbnails (Tap any thumbnail directly to upload photo) -->
             <div class="mt-3.5 flex items-center gap-2.5 overflow-x-auto no-scrollbar">
               <!-- Item 1: Green Lay's Pack -->
-              <div class="w-14 h-14 rounded-xl border border-gray-200 bg-white p-1 flex items-center justify-center shrink-0 overflow-hidden">
+              <div onclick="event.stopPropagation(); triggerPhotoSwap('lays_green')" class="w-14 h-14 rounded-xl border border-gray-200 bg-white p-1 flex items-center justify-center shrink-0 overflow-hidden cursor-pointer">
                 <img data-asset="lays_green" alt="Lay's Cream & Onion" class="w-full h-full object-contain" />
               </div>
 
               <!-- Item 2: White Snack Pouch Back -->
-              <div class="w-14 h-14 rounded-xl border border-gray-200 bg-white p-1 flex items-center justify-center shrink-0 overflow-hidden">
+              <div onclick="event.stopPropagation(); triggerPhotoSwap('white_pouch')" class="w-14 h-14 rounded-xl border border-gray-200 bg-white p-1 flex items-center justify-center shrink-0 overflow-hidden cursor-pointer">
                 <img data-asset="white_pouch" alt="Snack Pouch" class="w-full h-full object-contain" />
               </div>
 
               <!-- Item 3: Green Pringles Big Stack -->
-              <div class="w-14 h-14 rounded-xl border border-gray-200 bg-white p-1 flex items-center justify-center shrink-0 overflow-hidden">
+              <div onclick="event.stopPropagation(); triggerPhotoSwap('pringles')" class="w-14 h-14 rounded-xl border border-gray-200 bg-white p-1 flex items-center justify-center shrink-0 overflow-hidden cursor-pointer">
                 <img data-asset="pringles" alt="Pringles Sour Cream & Onion" class="w-full h-full object-contain" />
               </div>
 
               <!-- Item 4: Red KitKat Minis -->
-              <div class="w-14 h-14 rounded-xl border border-gray-200 bg-white p-1 flex items-center justify-center shrink-0 overflow-hidden">
+              <div onclick="event.stopPropagation(); triggerPhotoSwap('kitkat')" class="w-14 h-14 rounded-xl border border-gray-200 bg-white p-1 flex items-center justify-center shrink-0 overflow-hidden cursor-pointer">
                 <img data-asset="kitkat" alt="KitKat Minis" class="w-full h-full object-contain" />
               </div>
             </div>
@@ -753,7 +785,7 @@
 
 
         <!-- ======================================================= -->
-        <!-- FEATURED FOR YOU CAROUSEL (Matches Sample Image)        -->
+        <!-- FEATURED FOR YOU CAROUSEL (Tap product image to upload) -->
         <!-- ======================================================= -->
         <section class="bg-white rounded-2xl p-3.5 shadow-2xs border border-gray-100">
           <h2 class="text-[16px] font-extrabold text-gray-950 mb-3">Featured for you</h2>
@@ -762,16 +794,16 @@
             
             <!-- Product 1: CeraVe Moisturizing Lotion -->
             <div class="w-[152px] shrink-0 flex flex-col">
-              <div class="relative h-36 rounded-2xl bg-[#DDF0FF] p-2 flex items-center justify-center overflow-hidden">
-                <span class="absolute top-0 left-0 bg-[#6D3B19] text-white text-[10px] font-bold italic px-2 py-0.5 rounded-br-xl">
+              <div onclick="triggerPhotoSwap('cerave')" class="relative h-36 rounded-2xl bg-[#DDF0FF] p-2 flex items-center justify-center overflow-hidden cursor-pointer">
+                <span class="absolute top-0 left-0 z-10 bg-[#6D3B19] text-white text-[10px] font-bold italic px-2 py-0.5 rounded-br-xl">
                   select ›
                 </span>
-                <button onclick="showToast('Added CeraVe to wishlist')" class="absolute top-2 right-2 z-10 text-gray-400 hover:text-pink-500">
+                <button onclick="event.stopPropagation(); showToast('Added CeraVe to wishlist')" class="absolute top-2 right-2 z-10 text-gray-400 hover:text-pink-500">
                   <svg class="w-4 h-4 fill-white stroke-gray-400" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
                 </button>
-                <img data-asset="cerave" alt="CeraVe Moisturising Lotion" class="w-24 h-32 object-contain mt-2" />
-                <span class="absolute bottom-2 left-2 bg-white/90 text-gray-500 text-[9.5px] font-semibold px-1.5 py-0.5 rounded">Ad</span>
-                <button onclick="showToast('Added CeraVe Lotion (₹1199)')" class="tap-scale absolute bottom-2 right-2 w-9 h-9 rounded-xl bg-white border-2 border-[#FF3269] text-[#FF3269] flex items-center justify-center shadow-sm font-bold text-xl leading-none">
+                <img data-asset="cerave" alt="CeraVe Moisturising Lotion" class="w-full h-full object-contain" />
+                <span class="absolute bottom-2 left-2 z-10 bg-white/90 text-gray-500 text-[9.5px] font-semibold px-1.5 py-0.5 rounded">Ad</span>
+                <button onclick="event.stopPropagation(); showToast('Added CeraVe Lotion (₹1199)')" class="tap-scale absolute bottom-2 right-2 z-10 w-9 h-9 rounded-xl bg-white border-2 border-[#FF3269] text-[#FF3269] flex items-center justify-center shadow-sm font-bold text-xl leading-none">
                   +
                 </button>
               </div>
@@ -795,16 +827,16 @@
 
             <!-- Product 2: Cadbury Bournville Cranberry -->
             <div class="w-[152px] shrink-0 flex flex-col">
-              <div class="relative h-36 rounded-2xl bg-[#FCE4EC] p-2 flex items-center justify-center overflow-hidden">
-                <span class="absolute top-0 left-0 bg-[#6D3B19] text-white text-[10px] font-bold italic px-2 py-0.5 rounded-br-xl">
+              <div onclick="triggerPhotoSwap('bournville')" class="relative h-36 rounded-2xl bg-[#FCE4EC] p-2 flex items-center justify-center overflow-hidden cursor-pointer">
+                <span class="absolute top-0 left-0 z-10 bg-[#6D3B19] text-white text-[10px] font-bold italic px-2 py-0.5 rounded-br-xl">
                   select ›
                 </span>
-                <button onclick="showToast('Added Bournville to wishlist')" class="absolute top-2 right-2 z-10 text-gray-400 hover:text-pink-500">
+                <button onclick="event.stopPropagation(); showToast('Added Bournville to wishlist')" class="absolute top-2 right-2 z-10 text-gray-400 hover:text-pink-500">
                   <svg class="w-4 h-4 fill-white stroke-gray-400" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
                 </button>
-                <img data-asset="bournville" alt="Cadbury Bournville Cranberry" class="w-24 h-32 object-contain mt-1" />
-                <span class="absolute bottom-2 left-2 bg-white/90 text-gray-500 text-[9.5px] font-semibold px-1.5 py-0.5 rounded">Ad</span>
-                <button onclick="showToast('Added Bournville Cranberry (₹129)')" class="tap-scale absolute bottom-2 right-2 w-9 h-9 rounded-xl bg-white border-2 border-[#FF3269] text-[#FF3269] flex items-center justify-center shadow-sm font-bold text-xl leading-none">
+                <img data-asset="bournville" alt="Cadbury Bournville Cranberry" class="w-full h-full object-contain" />
+                <span class="absolute bottom-2 left-2 z-10 bg-white/90 text-gray-500 text-[9.5px] font-semibold px-1.5 py-0.5 rounded">Ad</span>
+                <button onclick="event.stopPropagation(); showToast('Added Bournville Cranberry (₹129)')" class="tap-scale absolute bottom-2 right-2 z-10 w-9 h-9 rounded-xl bg-white border-2 border-[#FF3269] text-[#FF3269] flex items-center justify-center shadow-sm font-bold text-xl leading-none">
                   +
                 </button>
               </div>
@@ -827,12 +859,12 @@
 
             <!-- Product 3: Milky Mist Yogurt -->
             <div class="w-[140px] shrink-0 flex flex-col">
-              <div class="relative h-36 rounded-2xl bg-[#DDF0FF] p-2 flex items-center justify-center overflow-hidden">
-                <span class="absolute top-0 left-0 bg-[#6D3B19] text-white text-[10px] font-bold italic px-2 py-0.5 rounded-br-xl">
+              <div onclick="triggerPhotoSwap('yogurt')" class="relative h-36 rounded-2xl bg-[#DDF0FF] p-2 flex items-center justify-center overflow-hidden cursor-pointer">
+                <span class="absolute top-0 left-0 z-10 bg-[#6D3B19] text-white text-[10px] font-bold italic px-2 py-0.5 rounded-br-xl">
                   select ›
                 </span>
-                <img data-asset="yogurt" alt="Milky Mist Greek Yogurt" class="w-20 h-28 object-contain mt-2" />
-                <span class="absolute bottom-2 left-2 bg-white/90 text-gray-500 text-[9.5px] font-semibold px-1.5 py-0.5 rounded">Ad</span>
+                <img data-asset="yogurt" alt="Milky Mist Greek Yogurt" class="w-full h-full object-contain" />
+                <span class="absolute bottom-2 left-2 z-10 bg-white/90 text-gray-500 text-[9.5px] font-semibold px-1.5 py-0.5 rounded">Ad</span>
               </div>
               <div class="flex items-center gap-1.5 mt-2">
                 <span class="bg-[#187A2F] text-white text-[12px] font-extrabold px-2 py-0.5 rounded-md">₹53</span>
@@ -884,10 +916,10 @@
             </div>
 
             <div class="mt-3.5 flex items-center gap-2.5">
-              <div class="w-14 h-14 rounded-xl border border-gray-200 bg-white p-1 flex items-center justify-center overflow-hidden">
+              <div onclick="event.stopPropagation(); triggerPhotoSwap('lays_blue')" class="w-14 h-14 rounded-xl border border-gray-200 bg-white p-1 flex items-center justify-center overflow-hidden cursor-pointer">
                 <img data-asset="lays_blue" alt="Lay's Magic Masala" class="w-full h-full object-contain" />
               </div>
-              <div class="w-14 h-14 rounded-xl border border-gray-200 bg-white p-1 flex items-center justify-center overflow-hidden">
+              <div onclick="event.stopPropagation(); triggerPhotoSwap('campa_can')" class="w-14 h-14 rounded-xl border border-gray-200 bg-white p-1 flex items-center justify-center overflow-hidden cursor-pointer">
                 <img data-asset="campa_can" alt="Campa Cola" class="w-full h-full object-contain" />
               </div>
             </div>
@@ -953,12 +985,9 @@
           <!-- Populated via JS -->
         </div>
 
-        <!-- Hidden file input allowing custom photo replacement from iPhone gallery -->
-        <input type="file" id="custom-photo-input" accept="image/*" class="hidden" onchange="handleCustomPhotoUpload(event)" />
-
         <div class="border-t border-dashed border-gray-200 pt-3 flex items-center justify-between">
           <span class="text-[14px] font-bold text-gray-700">Total Paid</span>
-          <span id="modal-order-total" class="text-[18px] font-black text-gray-950">₹293</span>
+          <span id="modal-order-total" class="text-[18px] font-black text-gray-950">₹283</span>
         </div>
 
         <button onclick="closeOrderDetail(); showToast('Order added to cart!')" class="tap-scale w-full mt-4 bg-[#FF3269] text-white font-bold text-[15px] py-3.5 rounded-2xl shadow-md">
@@ -977,6 +1006,9 @@
   </div>
 
   <script>
+    const STORAGE_KEY = 'zepto_custom_photos_v1';
+    const BOX_SLOTS = ['cat_tea', 'cat_binge', 'cat_cook', 'cat_boredom', 'cat_relax', 'cat_cozy'];
+
     let currentView = 'home';
     let activeAssetToReplace = null;
     let activeOrderModalKey = null;
@@ -1038,9 +1070,9 @@
       redbull: {
         id: 'Order #ZPT-904821',
         time: 'Placed at 26th Dec 2026, 04:30 am',
-        total: '₹293',
+        total: '₹283',
         items: [
-          { name: 'Red Bull Energy Drink', qty: '1 unit (250 ml)', price: '₹293', asset: 'redbull' }
+          { name: 'Red Bull Energy Drink', qty: '1 unit (250 ml)', price: '₹283', asset: 'redbull' }
         ]
       },
       dec25: {
@@ -1095,31 +1127,112 @@
       modal.classList.add('flex');
     }
 
+    function closeOrderDetail() {
+      activeOrderModalKey = null;
+      const modal = document.getElementById('order-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /**
+     * Direct Tap-to-Upload Photo Swapper with Compression & localStorage Persistence
+     */
     function triggerPhotoSwap(assetKey) {
       activeAssetToReplace = assetKey;
-      document.getElementById('custom-photo-input').click();
+      const input = document.getElementById('custom-photo-input');
+      input.value = '';
+      input.click();
+    }
+
+    function applyCustomPhoto(key, dataUrl) {
+      ASSET_CACHE[key] = dataUrl;
+
+      if (key === 'hero_banner') {
+        const def = document.getElementById('hero-default-content');
+        const img = document.getElementById('hero-custom-img');
+        if (def && img) {
+          def.classList.add('hidden');
+          img.src = dataUrl;
+          img.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (BOX_SLOTS.includes(key)) {
+        const box = document.querySelector(`[data-box-slot="${key}"]`);
+        if (box) {
+          const def = box.querySelector('.box-default-content');
+          const img = box.querySelector('.box-custom-img');
+          if (def && img) {
+            def.classList.add('hidden');
+            img.src = dataUrl;
+            img.classList.remove('hidden');
+          }
+        }
+        return;
+      }
+
+      document.querySelectorAll(`img[data-asset="${key}"]`).forEach(img => {
+        img.src = dataUrl;
+      });
+    }
+
+    function savePhotoToStorage(key, dataUrl) {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        saved[key] = dataUrl;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      } catch (err) {
+        // Ignore storage quota errors gracefully so UI still updates
+      }
+    }
+
+    function compressImageFile(file, maxDim, callback) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          let width = img.width;
+          let height = img.height;
+          if (width > maxDim || height > maxDim) {
+            if (width >= height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          const compressed = canvas.toDataURL('image/jpeg', 0.85);
+          callback(compressed);
+        };
+        img.onerror = function() {
+          callback(e.target.result);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
     }
 
     function handleCustomPhotoUpload(event) {
       const file = event.target.files && event.target.files[0];
       if (!file || !activeAssetToReplace) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        ASSET_CACHE[activeAssetToReplace] = e.target.result;
-        document.querySelectorAll(`img[data-asset="${activeAssetToReplace}"]`).forEach(img => {
-          img.src = e.target.result;
-        });
-        if (activeOrderModalKey) openOrderDetail(activeOrderModalKey);
-        showToast('Updated item photo!');
-      };
-      reader.readAsDataURL(file);
-      event.target.value = '';
-    }
+      const targetKey = activeAssetToReplace;
+      const maxDim = targetKey === 'hero_banner' ? 1000 : 520;
 
-    function closeOrderDetail() {
-      const modal = document.getElementById('order-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      compressImageFile(file, maxDim, function(dataUrl) {
+        applyCustomPhoto(targetKey, dataUrl);
+        savePhotoToStorage(targetKey, dataUrl);
+        if (activeOrderModalKey) openOrderDetail(activeOrderModalKey);
+        showToast('Photo updated!');
+      });
+
+      event.target.value = '';
     }
 
     let toastTimer = null;
@@ -1186,7 +1299,7 @@
       if (link) link.href = iconDataUrl;
     }
 
-    // 1. EXACT RED BULL 250ML SILVER & ROYAL BLUE ENERGY DRINK CAN (Matches Reference Image 6)
+    // 1. EXACT RED BULL 250ML SILVER & ROYAL BLUE ENERGY DRINK CAN
     function drawRedBull(ctx, w, h) {
       const cx = w / 2;
       const canW = 46;
@@ -1202,7 +1315,6 @@
       ctx.ellipse(cx, topY + bodyH + 5, 25, 4.5, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Top metallic silver lid & tapered neck
       ctx.fillStyle = '#94A3B8';
       rr(ctx, canX + 2, topY - 2, canW - 4, 6, 2.5);
       ctx.fill();
@@ -1220,7 +1332,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Bottom silver base rim
       ctx.fillStyle = lidGrad;
       ctx.beginPath();
       ctx.moveTo(canX, topY + bodyH - 4);
@@ -1249,7 +1360,6 @@
       blueGrad.addColorStop(1, '#0F172A');
       ctx.fillStyle = blueGrad;
 
-      // Top-left blue quadrant
       ctx.beginPath();
       ctx.moveTo(canX, topY + 7);
       ctx.lineTo(canX + canW * 0.74, topY + 7);
@@ -1258,7 +1368,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Bottom-right blue quadrant
       ctx.beginPath();
       ctx.moveTo(canX + canW * 0.54, topY + 72);
       ctx.lineTo(canX + canW, topY + 72);
@@ -1267,7 +1376,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Bottom dark blue & white info strip
       ctx.fillStyle = '#1E3A8A';
       ctx.fillRect(canX, topY + bodyH - 10, canW * 0.36, 7);
       ctx.fillStyle = '#FFFFFF';
@@ -1277,7 +1385,6 @@
       ctx.textAlign = 'left';
       ctx.fillText('Vitalizes Body and Mind', canX + canW * 0.38, topY + bodyH - 5.2);
 
-      // Green Vegetarian Symbol & top micro-text
       ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(canX + 3, topY + 11, 5, 5);
       ctx.strokeStyle = '#16A34A';
@@ -1293,13 +1400,11 @@
       ctx.fillText('Caffeinated Beverage', canX + 10, topY + 13.5);
       ctx.fillText('Serve chilled', canX + 10, topY + 17.5);
 
-      // "Red Bull" Bold Crimson Typography across center
       ctx.font = '900 13.5px Inter, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillStyle = '#C8102E';
       ctx.fillText('Red Bull', cx, topY + 60);
 
-      // Golden Sun Circle + Charging Red Bulls Silhouette
       ctx.fillStyle = '#FACC15';
       ctx.beginPath();
       ctx.arc(cx, topY + 69, 4.8, 0, Math.PI * 2);
@@ -1322,7 +1427,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // "ENERGY DRINK" subtext
       ctx.fillStyle = '#334155';
       ctx.font = '800 5.3px Inter, sans-serif';
       ctx.fillText('ENERGY DRINK', cx, topY + 81);
@@ -1986,6 +2090,18 @@
           img.src = ASSET_CACHE[key];
         }
       });
+
+      // Restore any custom photos previously uploaded from gallery
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        Object.keys(saved).forEach(key => {
+          if (saved[key]) {
+            applyCustomPhoto(key, saved[key]);
+          }
+        });
+      } catch (err) {
+        // Ignore storage read errors
+      }
     }
 
     generateZeptoAppIcon();

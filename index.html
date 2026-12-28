@@ -386,9 +386,9 @@
         <!-- Floating Card 1: Rate your order -->
         <div id="rate-order-banner" class="bg-white rounded-2xl shadow-lg border border-gray-100 flex items-center justify-between pl-3 pr-2 py-2.5">
           <div class="flex items-center gap-2.5">
-            <!-- Mini Red Bull Thumbnail (Tap to swap Red Bull photo) -->
-            <div onclick="triggerPhotoSwap('redbull')" class="w-9 h-9 rounded-full bg-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0 p-1 overflow-hidden cursor-pointer">
-              <img data-asset="redbull" alt="Red Bull" class="w-full h-full object-contain" />
+            <!-- Mini Red Bull Pink Thumbnail (Tap to swap Red Bull Pink photo) -->
+            <div onclick="triggerPhotoSwap('redbull_pink')" class="w-9 h-9 rounded-full bg-pink-50 border border-pink-100 flex items-center justify-center shrink-0 p-1 overflow-hidden cursor-pointer">
+              <img data-asset="redbull_pink" alt="Red Bull Pink" class="w-full h-full object-contain" />
             </div>
             <span class="text-[14px] font-bold text-gray-900">Rate your order</span>
           </div>
@@ -667,7 +667,59 @@
       <div class="flex-1 overflow-y-auto no-scrollbar px-3.5 pt-3.5 pb-28 space-y-3.5">
         
         <!-- ======================================================= -->
-        <!-- LATEST ORDER CARD (CUSTOM): RED BULL ₹283 @ 4:30 AM     -->
+        <!-- LATEST ORDER CARD: RED BULL PINK ₹408 @ 28th Dec        -->
+        <!-- ======================================================= -->
+        <article onclick="openOrderDetail('redbull_pink')" class="tap-scale bg-white rounded-2xl shadow-2xs border border-gray-100 overflow-hidden cursor-pointer">
+          <div class="p-4 pb-3.5">
+            <!-- Header Row -->
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[15.5px] font-extrabold text-gray-950">Order delivered</span>
+                  <span class="w-4 h-4 rounded-full bg-[#16A34A] text-white inline-flex items-center justify-center">
+                    <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                    </svg>
+                  </span>
+                </div>
+                <p class="text-[12.5px] text-gray-500 mt-0.5">Placed at 28th Dec 2026, 05:05 am</p>
+              </div>
+
+              <!-- Price + 3-Dots Button -->
+              <div class="flex items-center gap-2">
+                <span class="text-[16px] font-extrabold text-gray-950">₹408</span>
+                <button onclick="event.stopPropagation(); openOrderDetail('redbull_pink')" class="w-7 h-7 rounded-full border border-gray-200 flex items-center justify-center text-gray-600">
+                  <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="6" r="1.8"/>
+                    <circle cx="12" cy="12" r="1.8"/>
+                    <circle cx="12" cy="18" r="1.8"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Single Item Thumbnail: Red Bull Pink Edition Can (Tap to upload photo) -->
+            <div class="mt-3.5 flex items-center gap-2.5">
+              <div onclick="event.stopPropagation(); triggerPhotoSwap('redbull_pink')" class="w-14 h-14 rounded-xl border border-gray-200 bg-white p-1 flex items-center justify-center shadow-2xs overflow-hidden cursor-pointer">
+                <img data-asset="redbull_pink" alt="Red Bull Pink Edition" class="w-full h-full object-contain" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Footer: Rate Order | Order Again -->
+          <div class="grid grid-cols-2 border-t border-gray-100 divide-x divide-gray-100">
+            <button onclick="event.stopPropagation(); showToast('Rating Red Bull Pink order')" class="py-3 text-[13.5px] font-bold text-gray-900 hover:bg-gray-50 transition">
+              Rate Order
+            </button>
+            <button onclick="event.stopPropagation(); showToast('Added Red Bull Pink Edition (₹408) to cart!')" class="py-3 text-[13.5px] font-bold text-[#FF3269] hover:bg-pink-50/50 transition">
+              Order Again
+            </button>
+          </div>
+        </article>
+
+
+        <!-- ======================================================= -->
+        <!-- PREVIOUS ORDER CARD: RED BULL ₹283 @ 26th Dec 4:30 AM   -->
         <!-- ======================================================= -->
         <article onclick="openOrderDetail('redbull')" class="tap-scale bg-white rounded-2xl shadow-2xs border border-gray-100 overflow-hidden cursor-pointer">
           <div class="p-4 pb-3.5">
@@ -719,7 +771,7 @@
 
 
         <!-- ======================================================= -->
-        <!-- SECOND ORDER CARD (FROM SAMPLE IMAGE): ₹498 @ 25th Dec  -->
+        <!-- PREVIOUS ORDER CARD (FROM SAMPLE IMAGE): ₹498 @ 25th Dec-->
         <!-- ======================================================= -->
         <article onclick="openOrderDetail('dec25')" class="tap-scale bg-white rounded-2xl shadow-2xs border border-gray-100 overflow-hidden cursor-pointer">
           <div class="p-4 pb-3.5">
@@ -886,7 +938,7 @@
 
 
         <!-- ======================================================= -->
-        <!-- THIRD ORDER CARD (BOTTOM OF SAMPLE IMAGE): ₹492 @ 24 Dec-->
+        <!-- PREVIOUS ORDER CARD (BOTTOM OF SAMPLE): ₹492 @ 24th Dec -->
         <!-- ======================================================= -->
         <article onclick="openOrderDetail('dec24')" class="tap-scale bg-white rounded-2xl shadow-2xs border border-gray-100 overflow-hidden cursor-pointer">
           <div class="p-4 pb-3.5">
@@ -976,7 +1028,7 @@
               <h3 id="modal-order-title" class="text-[17px] font-extrabold text-gray-950">Order Summary</h3>
               <span class="bg-green-100 text-green-700 text-[11px] font-bold px-2 py-0.5 rounded-full">Delivered</span>
             </div>
-            <p id="modal-order-time" class="text-[12.5px] text-gray-500 mt-0.5">Placed at 26th Dec 2026, 04:30 am</p>
+            <p id="modal-order-time" class="text-[12.5px] text-gray-500 mt-0.5">Placed at 28th Dec 2026, 05:05 am</p>
           </div>
           <button onclick="closeOrderDetail()" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 font-bold">✕</button>
         </div>
@@ -987,7 +1039,7 @@
 
         <div class="border-t border-dashed border-gray-200 pt-3 flex items-center justify-between">
           <span class="text-[14px] font-bold text-gray-700">Total Paid</span>
-          <span id="modal-order-total" class="text-[18px] font-black text-gray-950">₹283</span>
+          <span id="modal-order-total" class="text-[18px] font-black text-gray-950">₹408</span>
         </div>
 
         <button onclick="closeOrderDetail(); showToast('Order added to cart!')" class="tap-scale w-full mt-4 bg-[#FF3269] text-white font-bold text-[15px] py-3.5 rounded-2xl shadow-md">
@@ -1067,6 +1119,14 @@
      * Order Details Bottom Sheet Data & Handlers
      */
     const orderData = {
+      redbull_pink: {
+        id: 'Order #ZPT-906412',
+        time: 'Placed at 28th Dec 2026, 05:05 am',
+        total: '₹408',
+        items: [
+          { name: 'Red Bull Pink Edition Energy Drink', qty: '1 unit (250 ml)', price: '₹408', asset: 'redbull_pink' }
+        ]
+      },
       redbull: {
         id: 'Order #ZPT-904821',
         time: 'Placed at 26th Dec 2026, 04:30 am',
@@ -1297,6 +1357,147 @@
       });
       const link = document.getElementById('apple-touch-icon-link');
       if (link) link.href = iconDataUrl;
+    }
+
+    // 0. RED BULL PINK EDITION 250ML CAN (Wild Berry)
+    function drawRedBullPink(ctx, w, h) {
+      const cx = w / 2;
+      const canW = 46;
+      const canX = cx - canW / 2;
+      const topY = 10;
+      const bodyH = 128;
+
+      const sh = ctx.createRadialGradient(cx, topY + bodyH + 5, 2, cx, topY + bodyH + 5, 26);
+      sh.addColorStop(0, 'rgba(0,0,0,0.30)');
+      sh.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = sh;
+      ctx.beginPath();
+      ctx.ellipse(cx, topY + bodyH + 5, 25, 4.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Top metallic silver lid
+      ctx.fillStyle = '#94A3B8';
+      rr(ctx, canX + 2, topY - 2, canW - 4, 6, 2.5);
+      ctx.fill();
+      const lidGrad = ctx.createLinearGradient(canX, 0, canX + canW, 0);
+      lidGrad.addColorStop(0, '#9CA3AF');
+      lidGrad.addColorStop(0.35, '#F8FAFC');
+      lidGrad.addColorStop(0.7, '#CBD5E1');
+      lidGrad.addColorStop(1, '#64748B');
+      ctx.fillStyle = lidGrad;
+      ctx.beginPath();
+      ctx.moveTo(canX + 3, topY + 2);
+      ctx.lineTo(canX + canW - 3, topY + 2);
+      ctx.lineTo(canX + canW, topY + 8);
+      ctx.lineTo(canX, topY + 8);
+      ctx.closePath();
+      ctx.fill();
+
+      // Bottom silver rim
+      ctx.fillStyle = lidGrad;
+      ctx.beginPath();
+      ctx.moveTo(canX, topY + bodyH - 4);
+      ctx.lineTo(canX + canW, topY + bodyH - 4);
+      ctx.lineTo(canX + canW - 3, topY + bodyH + 3);
+      ctx.lineTo(canX + 3, topY + bodyH + 3);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.save();
+      rr(ctx, canX, topY + 7, canW, bodyH - 11, 2);
+      ctx.clip();
+
+      // Vibrant Pink Metallic Body
+      const pinkGrad = ctx.createLinearGradient(canX, 0, canX + canW, 0);
+      pinkGrad.addColorStop(0, '#BE185D');
+      pinkGrad.addColorStop(0.28, '#F472B6');
+      pinkGrad.addColorStop(0.62, '#EC4899');
+      pinkGrad.addColorStop(1, '#9D174D');
+      ctx.fillStyle = pinkGrad;
+      ctx.fillRect(canX, topY + 7, canW, bodyH);
+
+      // Subtle diagonal darker berry facet
+      ctx.fillStyle = 'rgba(131, 24, 67, 0.28)';
+      ctx.beginPath();
+      ctx.moveTo(canX + canW * 0.52, topY + 70);
+      ctx.lineTo(canX + canW, topY + 70);
+      ctx.lineTo(canX + canW, topY + bodyH - 10);
+      ctx.lineTo(canX + canW * 0.34, topY + bodyH - 10);
+      ctx.closePath();
+      ctx.fill();
+
+      // Green Vegetarian Symbol
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(canX + 3, topY + 11, 5, 5);
+      ctx.strokeStyle = '#16A34A';
+      ctx.lineWidth = 0.7;
+      ctx.strokeRect(canX + 3, topY + 11, 5, 5);
+      ctx.fillStyle = '#16A34A';
+      ctx.beginPath();
+      ctx.arc(canX + 5.5, topY + 13.5, 1.3, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Edition Label at top
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 4.3px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('The Pink Edition', cx, topY + 26);
+      ctx.font = '600 3.6px Inter, sans-serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      ctx.fillText('WILD BERRY', cx, topY + 32);
+
+      // "Red Bull" Bold White Typography
+      ctx.font = '900 13.5px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText('Red Bull', cx, topY + 60);
+
+      // Golden Sun + Two Charging Bulls
+      ctx.fillStyle = '#FDE047';
+      ctx.beginPath();
+      ctx.arc(cx, topY + 69, 4.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#B91C1C';
+      ctx.beginPath();
+      ctx.moveTo(cx - 12, topY + 71);
+      ctx.quadraticCurveTo(cx - 6, topY + 65, cx - 1.5, topY + 69);
+      ctx.lineTo(cx - 3, topY + 73);
+      ctx.lineTo(cx - 11, topY + 73);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(cx + 12, topY + 71);
+      ctx.quadraticCurveTo(cx + 6, topY + 65, cx + 1.5, topY + 69);
+      ctx.lineTo(cx + 3, topY + 73);
+      ctx.lineTo(cx + 11, topY + 73);
+      ctx.closePath();
+      ctx.fill();
+
+      // "ENERGY DRINK" subtext
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 5.3px Inter, sans-serif';
+      ctx.fillText('ENERGY DRINK', cx, topY + 81);
+
+      // Bottom white accent strip
+      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      ctx.fillRect(canX, topY + bodyH - 10, canW, 7);
+      ctx.fillStyle = '#9D174D';
+      ctx.font = 'bold 3.4px Inter, sans-serif';
+      ctx.fillText('Vitalizes Body and Mind', cx, topY + bodyH - 5.2);
+
+      // Cylindrical sheen
+      const cylShade = ctx.createLinearGradient(canX, 0, canX + canW, 0);
+      cylShade.addColorStop(0, 'rgba(0,0,0,0.22)');
+      cylShade.addColorStop(0.18, 'rgba(255,255,255,0.32)');
+      cylShade.addColorStop(0.32, 'rgba(255,255,255,0.06)');
+      cylShade.addColorStop(0.82, 'rgba(0,0,0,0.05)');
+      cylShade.addColorStop(1, 'rgba(0,0,0,0.26)');
+      ctx.fillStyle = cylShade;
+      ctx.fillRect(canX, topY + 7, canW, bodyH);
+
+      ctx.restore();
     }
 
     // 1. EXACT RED BULL 250ML SILVER & ROYAL BLUE ENERGY DRINK CAN
@@ -2064,6 +2265,7 @@
     }
 
     function hydrateProductImages() {
+      ASSET_CACHE.redbull_pink = makeCanvas(90, 150, drawRedBullPink);
       ASSET_CACHE.redbull = makeCanvas(90, 150, drawRedBull);
       ASSET_CACHE.lays_green = makeCanvas(100, 120, drawLaysGreen);
       ASSET_CACHE.white_pouch = makeCanvas(100, 120, drawWhitePouch);
